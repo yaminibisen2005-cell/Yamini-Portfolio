@@ -1,0 +1,172 @@
+import { motion } from 'framer-motion';
+import { FaGithub, FaExternalLinkAlt, FaCheck } from 'react-icons/fa';
+import krishiMitraImage from '../project/krishimitra.jpg.png';
+import studentManagementImage from '../project/StudenMangement.png';
+import portfolioImage from '../project/PersonalPorfolio.jpg.png';
+import retailBillingImage from '../project/RetailBillingSoftware.jpg.png';
+
+const Projects = () => {
+  const projects = [
+    {
+      title: 'Retail Billing Software',
+      description: 'A full-stack retail billing and inventory management system with billing, inventory tracking, customer management, analytics dashboard, and reporting.',
+      tech: ['React', 'Spring Boot', 'MySQL'],
+      features: [
+        'Billing System',
+        'Inventory Management',
+        'Customer Management',
+        'Dashboard Analytics',
+        'Sales Reports',
+        'Invoice Generation'
+      ],
+      github: 'https://github.com',
+      demo: 'https://demo.com',
+      image: retailBillingImage,
+    },
+    {
+      title: 'KrishiMitra – AI Powered Farmer Assistant',
+      description: 'An AI-powered smart farming platform that provides crop recommendations, weather forecasting, disease detection, and market price insights.',
+      tech: ['React', 'Spring Boot', 'MySQL', 'REST API'],
+      features: [
+        'Crop Recommendations',
+        'Weather Forecasting',
+        'Disease Detection',
+        'Market Price Updates',
+        'AI Assistance',
+        'Farmer Dashboard'
+      ],
+      github: 'https://github.com',
+      demo: 'https://demo.com',
+      image: krishiMitraImage,
+    },
+    {
+      title: 'Student Management System',
+      description: 'A full-stack student management system for managing students, attendance, academic records, and courses.',
+      tech: ['React', 'Node.js', 'Express.js', 'PostgreSQL'],
+      features: [
+        'Student CRUD Operations',
+        'Course Management',
+        'Attendance Tracking',
+        'Dashboard Analytics',
+        'PostgreSQL Database',
+        'Responsive UI'
+      ],
+      github: 'https://github.com',
+      demo: 'https://demo.com',
+      image: studentManagementImage,
+    },
+    {
+      title: 'Personal Portfolio',
+      description: 'A modern cyberpunk-inspired developer portfolio built with React, Vite, Tailwind CSS, and Framer Motion.',
+      tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
+      features: [
+        'Cyberpunk Theme',
+        'Responsive Design',
+        'Smooth Animations',
+        'Glassmorphism UI',
+        'Interactive Components',
+        'Performance Optimized'
+      ],
+      github: 'https://github.com',
+      demo: 'https://demo.com',
+      image: portfolioImage,
+    },
+  ];
+
+  return (
+    <section id="projects" className="section">
+      <h2 className="section-title">Projects</h2>
+      
+      <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+        {projects.map((project, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: index * 0.2 }}
+            className="glass-card overflow-hidden group"
+            whileHover={{
+              borderColor: 'rgba(0, 245, 195, 0.5)',
+              boxShadow: '0 0 30px rgba(0, 245, 195, 0.2)',
+            }}
+          >
+            {/* Project Image */}
+            <div className="relative h-56 overflow-hidden rounded-t-2xl">
+              <motion.img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover"
+                whileHover={{ scale: 1.1 }}
+                transition={{ duration: 0.5 }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background-card to-transparent opacity-70" />
+            </div>
+
+            <div className="p-6">
+              <h3 className="font-orbitron font-bold text-xl text-accent-primary mb-3">
+                {project.title}
+              </h3>
+              
+              <p className="text-text-secondary font-space text-sm mb-4 leading-relaxed">
+                {project.description}
+              </p>
+
+              {/* Tech Stack Badges */}
+              <div className="flex flex-wrap gap-2 mb-4">
+                {project.tech.map((tech, techIndex) => (
+                  <span
+                    key={techIndex}
+                    className="px-3 py-1 bg-accent-primary/20 text-accent-primary rounded-full text-xs font-space border border-accent-primary/30"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              {/* Features with Icons */}
+              <div className="mb-5">
+                <h4 className="font-space font-semibold text-white text-sm mb-3">Features:</h4>
+                <ul className="space-y-2">
+                  {project.features.map((feature, featureIndex) => (
+                    <li
+                      key={featureIndex}
+                      className="text-text-secondary font-space text-xs flex items-start"
+                    >
+                      <FaCheck className="text-accent-primary mr-2 mt-0.5 flex-shrink-0" size={10} />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary flex items-center space-x-1 text-xs py-2 px-3 flex-1 justify-center"
+                >
+                  <FaGithub />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary flex items-center space-x-1 text-xs py-2 px-3 flex-1 justify-center"
+                >
+                  <FaExternalLinkAlt />
+                  <span>{project.title === 'Personal Portfolio' ? 'Live Website' : 'Live Demo'}</span>
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Projects;
