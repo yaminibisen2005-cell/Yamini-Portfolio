@@ -19,8 +19,8 @@ const Projects = () => {
         'Sales Reports',
         'Invoice Generation'
       ],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
+      github: 'https://github.com/yaminibisen/retail-billing-software',
+      demo: 'https://reta-kappa.vercel.app/',
       image: retailBillingImage,
     },
     {
@@ -35,25 +35,9 @@ const Projects = () => {
         'AI Assistance',
         'Farmer Dashboard'
       ],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
+      github: 'https://github.com/yaminibisen/krishimitra',
+      demo: 'https://krishi-mitra-tan.vercel.app/',
       image: krishiMitraImage,
-    },
-    {
-      title: 'Student Management System',
-      description: 'A full-stack student management system for managing students, attendance, academic records, and courses.',
-      tech: ['React', 'Node.js', 'Express.js', 'PostgreSQL'],
-      features: [
-        'Student CRUD Operations',
-        'Course Management',
-        'Attendance Tracking',
-        'Dashboard Analytics',
-        'PostgreSQL Database',
-        'Responsive UI'
-      ],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
-      image: studentManagementImage,
     },
     {
       title: 'Personal Portfolio',
@@ -67,8 +51,8 @@ const Projects = () => {
         'Interactive Components',
         'Performance Optimized'
       ],
-      github: 'https://github.com',
-      demo: 'https://demo.com',
+      github: 'https://github.com/yaminibisen/portfolio',
+      demo: 'https://yamini-portfolio-y9cd.vercel.app/',
       image: portfolioImage,
     },
   ];
@@ -142,24 +126,38 @@ const Projects = () => {
 
               {/* Action Buttons */}
               <div className="flex gap-3">
-                <a
+                <motion.a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary flex items-center space-x-1 text-xs py-2 px-3 flex-1 justify-center"
+                  className="btn-secondary flex items-center justify-center space-x-2 text-xs py-2.5 px-4 flex-1"
+                  aria-label={`View ${project.title} on GitHub`}
+                  whileHover={{ 
+                    scale: 1.05,
+                    boxShadow: '0 0 20px rgba(0, 245, 195, 0.3)',
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.2 }}
                 >
-                  <FaGithub />
+                  <FaGithub size={14} />
                   <span>GitHub</span>
-                </a>
-                <a
+                </motion.a>
+                <motion.a
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary flex items-center space-x-1 text-xs py-2 px-3 flex-1 justify-center"
+                  className="btn-primary flex items-center justify-center space-x-2 text-xs py-2.5 px-4 flex-1"
+                  aria-label={`View ${project.title} ${project.title === 'Personal Portfolio' ? 'Website' : 'Demo'}`}
+                  whileHover={{ 
+                    scale: 1.05,
+                    boxShadow: '0 0 20px rgba(0, 245, 195, 0.5)',
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.2 }}
                 >
-                  <FaExternalLinkAlt />
+                  <FaExternalLinkAlt size={14} />
                   <span>{project.title === 'Personal Portfolio' ? 'Live Website' : 'Live Demo'}</span>
-                </a>
+                </motion.a>
               </div>
             </div>
           </motion.div>

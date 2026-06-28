@@ -29,31 +29,31 @@ const Contact = () => {
     {
       icon: FaEnvelope,
       label: 'Email',
-      value: 'yaminibisen@example.com',
-      href: 'mailto:yaminibisen@example.com',
+      value: 'yaminibisen2005@gmail.com',
+      href: 'mailto:yaminibisen2005@gmail.com',
     },
     {
       icon: FaPhone,
       label: 'Phone',
-      value: '+91 XXXXXXXXXX',
-      href: 'tel:+91XXXXXXXXXX',
+      value: '+91 7972766519',
+      href: 'tel:+917972766519',
     },
     {
       icon: FaLinkedin,
       label: 'LinkedIn',
       value: 'linkedin.com/in/yaminibisen',
-      href: 'https://linkedin.com',
+      href: 'https://linkedin.com/in/yaminibisen',
     },
     {
       icon: FaGithub,
       label: 'GitHub',
       value: 'github.com/yaminibisen',
-      href: 'https://github.com',
+      href: 'https://github.com/yaminibisen',
     },
     {
       icon: FaMapMarkerAlt,
       label: 'Location',
-      value: 'Nagpur, India',
+      value: 'Nagpur, Maharashtra',
       href: null,
     },
   ];
@@ -89,6 +89,7 @@ const Contact = () => {
                 transition={{ duration: 0.4, delay: index * 0.1 }}
                 whileHover={{ scale: 1.05 }}
                 className="glass-card p-4 flex items-center space-x-4 hover:border-accent-primary/50 transition-all duration-300"
+                aria-label={info.label}
               >
                 <div className="w-14 h-14 bg-gradient-to-br from-accent-primary to-accent-secondary rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
                   <Icon className="text-background-dark text-xl" />
@@ -103,6 +104,7 @@ const Contact = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-accent-primary font-space text-sm hover:underline transition-all"
+                      aria-label={`Contact via ${info.label}`}
                     >
                       {info.value}
                     </a>
@@ -199,6 +201,7 @@ const Contact = () => {
                 className="btn-primary w-full"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                aria-label="Send Message"
               >
                 Send Message
               </motion.button>

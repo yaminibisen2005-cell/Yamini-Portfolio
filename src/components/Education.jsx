@@ -24,7 +24,7 @@ const Education = () => {
       duration: '2021',
       percentage: '94.60%',
       status: 'Completed',
-      icon: '📖',
+      icon: '🏫',
     },
   ];
 
@@ -35,47 +35,50 @@ const Education = () => {
         My academic journey and educational background.
       </p>
       
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-5xl mx-auto px-4">
         {/* Timeline Line */}
         <div className="relative">
-          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-accent-primary via-accent-secondary to-accent-primary opacity-50"></div>
+          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-accent-primary via-accent-secondary to-accent-primary opacity-40"></div>
           
           {education.map((edu, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="relative pl-16 mb-8"
+              viewport={{ once: true, margin: '-100px' }}
+              transition={{ duration: 0.6, delay: index * 0.15, ease: 'easeOut' }}
+              className="relative pl-20 mb-6"
             >
               {/* Timeline Node */}
               <motion.div
-                className="absolute left-4 top-6 w-5 h-5 bg-accent-primary rounded-full neon-border z-10"
+                className="absolute left-6 top-8 w-3 h-3 bg-accent-primary rounded-full z-10"
                 animate={{
                   boxShadow: [
-                    '0 0 5px #00F5C3, 0 0 10px #00F5C3',
-                    '0 0 15px #00F5C3, 0 0 25px #00F5C3',
-                    '0 0 5px #00F5C3, 0 0 10px #00F5C3',
+                    '0 0 8px #00F5C3, 0 0 16px #00F5C3',
+                    '0 0 20px #00F5C3, 0 0 35px #00F5C3',
+                    '0 0 8px #00F5C3, 0 0 16px #00F5C3',
                   ],
                 }}
                 transition={{
-                  duration: 2,
+                  duration: 2.5,
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
               />
               
               <motion.div
-                className="glass-card p-6 hover:scale-105 transition-transform duration-300"
+                className="glass-card p-6 rounded-2xl border border-accent-primary/20 hover:border-accent-primary/50"
                 whileHover={{
-                  boxShadow: '0 0 30px rgba(0, 245, 195, 0.3)',
-                  borderColor: 'rgba(0, 245, 195, 0.5)',
+                  y: -8,
+                  scale: 1.02,
+                  boxShadow: '0 20px 40px rgba(0, 245, 195, 0.15), 0 0 30px rgba(0, 245, 195, 0.2)',
+                  borderColor: 'rgba(0, 245, 195, 0.6)',
                 }}
+                transition={{ duration: 0.3 }}
               >
                 {/* Header */}
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="text-3xl">{edu.icon}</div>
+                  <div className="text-4xl drop-shadow-lg">{edu.icon}</div>
                   <div className="flex-1">
                     <h3 className="font-orbitron font-bold text-xl text-white mb-2">
                       {edu.degree}
@@ -83,39 +86,61 @@ const Education = () => {
                     <p className="text-accent-primary font-space text-sm mb-2">
                       {edu.institution}
                     </p>
-                    <div className="flex items-center gap-4 text-text-secondary font-space text-sm">
-                      <span className="flex items-center gap-2">
-                        <span>📅</span>
-                        <span>{edu.duration}</span>
-                      </span>
+                    <div className="flex items-center gap-2 text-text-secondary font-space text-sm">
+                      <span>📅</span>
+                      <span>{edu.duration}</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Stats */}
-                <div className="flex flex-wrap gap-4 mt-4 pt-4 border-t border-accent-primary/20">
+                {/* Stats Badges */}
+                <div className="flex flex-wrap gap-3 mt-4 pt-4 border-t border-accent-primary/20">
                   {edu.cgpa && (
-                    <div className="flex items-center gap-2">
-                      <span className="text-accent-primary">📊</span>
-                      <span className="text-white font-space font-semibold">CGPA: {edu.cgpa}</span>
-                    </div>
+                    <motion.div
+                      className="px-4 py-2 bg-accent-primary/10 border border-accent-primary/30 rounded-full"
+                      whileHover={{
+                        scale: 1.05,
+                        boxShadow: '0 0 20px rgba(0, 245, 195, 0.4)',
+                      }}
+                    >
+                      <span className="text-accent-primary font-space font-semibold text-sm">
+                        CGPA: {edu.cgpa}
+                      </span>
+                    </motion.div>
                   )}
                   {edu.percentage && (
-                    <div className="flex items-center gap-2">
-                      <span className="text-accent-primary">📊</span>
-                      <span className="text-white font-space font-semibold">Percentage: {edu.percentage}</span>
-                    </div>
+                    <motion.div
+                      className="px-4 py-2 bg-accent-primary/10 border border-accent-primary/30 rounded-full"
+                      whileHover={{
+                        scale: 1.05,
+                        boxShadow: '0 0 20px rgba(0, 245, 195, 0.4)',
+                      }}
+                    >
+                      <span className="text-accent-primary font-space font-semibold text-sm">
+                        Percentage: {edu.percentage}
+                      </span>
+                    </motion.div>
                   )}
-                  <div className="flexml-auto">
-                    <span className={`px-3 py-1 rounded-full text-xs font-space ${
+                  <motion.div
+                    className={`px-4 py-2 rounded-full border ${
                       edu.status === 'Currently Pursuing'
-                        ? 'bg-green-500/20 text-green-400 border border-green-500/30'
-                        : 'bg-accent-primary/20 text-accent-primary border border-accent-primary/30'
-                    }`}>
-                      {edu.status === 'Currently Pursuing' && <span className="inline-block w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>}
+                        ? 'bg-green-500/10 text-green-400 border-green-500/30'
+                        : 'bg-accent-primary/10 text-accent-primary border-accent-primary/30'
+                    }`}
+                    whileHover={{
+                      scale: 1.05,
+                      boxShadow: edu.status === 'Currently Pursuing'
+                        ? '0 0 20px rgba(34, 197, 94, 0.4)'
+                        : '0 0 20px rgba(0, 245, 195, 0.4)',
+                    }}
+                  >
+                    <span className="font-space font-semibold text-sm flex items-center gap-2">
+                      {edu.status === 'Currently Pursuing' && (
+                        <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                      )}
                       {edu.status}
                     </span>
-                  </div>
+                  </motion.div>
                 </div>
               </motion.div>
             </motion.div>

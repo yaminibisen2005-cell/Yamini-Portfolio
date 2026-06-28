@@ -169,6 +169,9 @@ const Skills = () => {
                       backgroundColor: 'rgba(15, 15, 15, 0.9)',
                     }}
                     className="relative cursor-pointer"
+                    aria-label={`${skill.name} - ${skill.description}`}
+                    role="button"
+                    tabIndex={0}
                     style={{
                       width: '180px',
                       height: '120px',

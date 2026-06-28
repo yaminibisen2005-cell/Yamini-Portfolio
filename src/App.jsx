@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import CustomCursor from './components/CustomCursor';
 import LoadingScreen from './components/LoadingScreen';
 import Navbar from './components/Navbar';

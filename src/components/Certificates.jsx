@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FaEye, FaDownload } from 'react-icons/fa';
+import { FaEye, FaExternalLinkAlt } from 'react-icons/fa';
 import javaCertificate from '../certificate/eduskills-java.png';
 import ibmCertificate from '../certificate/ibm.png';
 import jsCertificate from '../certificate/javascript.png';
@@ -16,6 +16,7 @@ const Certificates = () => {
       date: 'June 2024',
       image: javaCertificate,
       logo: 'EduSkills',
+      link: javaCertificate,
     },
     {
       title: 'Artificial Intelligence Fundamentals',
@@ -24,6 +25,7 @@ const Certificates = () => {
       date: 'May 2024',
       image: ibmCertificate,
       logo: 'IBM',
+      link: ibmCertificate,
     },
     {
       title: 'Web Development Essentials',
@@ -32,6 +34,7 @@ const Certificates = () => {
       date: 'April 2024',
       image: webDevCertificate,
       logo: 'IT Vedant',
+      link: webDevCertificate,
     },
     {
       title: 'React Essentials',
@@ -40,6 +43,7 @@ const Certificates = () => {
       date: 'March 2024',
       image: reactCertificate,
       logo: 'IT Vedant',
+      link: reactCertificate,
     },
     {
       title: 'JavaScript Essentials',
@@ -48,6 +52,7 @@ const Certificates = () => {
       date: 'February 2024',
       image: jsCertificate,
       logo: 'IT Vedant',
+      link: jsCertificate,
     },
     {
       title: 'SQL Deep Dive',
@@ -56,6 +61,7 @@ const Certificates = () => {
       date: 'May 2026',
       image: sqlCertificate,
       logo: 'IT Vedant',
+      link: sqlCertificate,
     },
   ];
 
@@ -107,17 +113,23 @@ const Certificates = () => {
                 Issued: {cert.date} • {cert.year}
               </p>
 
-              {/* Action Buttons */}
-              <div className="flex gap-3">
-                <button className="btn-secondary flex items-center space-x-2 text-xs py-2 px-4 flex-1 justify-center">
-                  <FaEye />
-                  <span>View Certificate</span>
-                </button>
-                <button className="btn-primary flex items-center space-x-2 text-xs py-2 px-4 flex-1 justify-center">
-                  <FaDownload />
-                  <span>Download</span>
-                </button>
-              </div>
+              {/* Action Button */}
+              <motion.a
+                href={cert.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary flex items-center justify-center space-x-2 text-xs py-2.5 px-4 w-full"
+                aria-label={`View ${cert.title} Certificate`}
+                whileHover={{ 
+                  scale: 1.05,
+                  boxShadow: '0 0 20px rgba(0, 245, 195, 0.5)',
+                }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ duration: 0.2 }}
+              >
+                <FaExternalLinkAlt size={14} />
+                <span>View Certificate</span>
+              </motion.a>
             </div>
           </motion.div>
         ))}

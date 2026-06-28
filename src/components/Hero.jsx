@@ -1,26 +1,15 @@
-import { useState, useEffect, useRef } from 'react';
-import { FaGithub, FaLinkedin, FaArrowRight, FaJava, FaDownload, FaRocket, FaGraduationCap, FaTrophy, FaLaptopCode, FaCertificate } from 'react-icons/fa';
-import { SiSpring, SiReact, SiGit, SiMysql } from 'react-icons/si';
+import { useState, useEffect } from 'react';
+import { FaGithub, FaLinkedin, FaArrowRight, FaDownload, FaRocket, FaGraduationCap, FaTrophy, FaLaptopCode, FaCertificate } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import profileImage from '../profile/Yamini.jpg - Copy.jpeg';
-import logoImage from '../logo/logo.png';
 
 const Hero = () => {
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(80);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   const roles = ['Java Full Stack Developer', 'Frontend Developer', 'Backend Developer', 'React Developer', 'Spring Boot Developer', 'Software Developer'];
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
 
   useEffect(() => {
     const handleTyping = () => {
@@ -48,19 +37,10 @@ const Hero = () => {
     return () => clearTimeout(timer);
   }, [text, isDeleting, loopNum, typingSpeed]);
 
-  const floatingIcons = [
-    { icon: FaJava, angle: 0, delay: 0 },
-    { icon: SiSpring, angle: 72, delay: 0.4 },
-    { icon: SiReact, angle: 144, delay: 0.8 },
-    { icon: SiGit, angle: 216, delay: 1.2 },
-    { icon: SiMysql, angle: 288, delay: 1.6 },
-  ];
-
   return (
     <section 
       id="home" 
       className="min-h-screen relative matrix-bg flex items-center pt-20"
-      onMouseMove={handleMouseMove}
     >
       {/* Matrix Background Effects */}
       <div className="particles">
@@ -82,14 +62,6 @@ const Hero = () => {
         <div className="gradient-light" style={{ top: '60%', right: '10%', animationDelay: '5s' }} />
         <div className="gradient-light" style={{ bottom: '20%', left: '30%', animationDelay: '10s' }} />
       </div>
-
-      <div 
-        className="mouse-spotlight"
-        style={{
-          left: mousePosition.x,
-          top: mousePosition.y,
-        }}
-      />
 
       <div className="max-w-7xl mx-auto px-6 py-24 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -115,16 +87,20 @@ const Hero = () => {
             </p>
             
             <div className="flex flex-wrap gap-4 mb-8 justify-center lg:justify-start">
-              <motion.button
+              <motion.a
+                href="/resume/Yamini_Devraj_Bisen_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-primary flex items-center space-x-2 relative overflow-hidden group"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                aria-label="Download Resume"
               >
                 <span className="relative z-10 flex items-center space-x-2">
                   <FaDownload />
                   <span>Download Resume</span>
                 </span>
-              </motion.button>
+              </motion.a>
               <motion.button
                 className="btn-secondary flex items-center space-x-2 relative overflow-hidden group"
                 whileHover={{ scale: 1.05 }}
@@ -141,19 +117,44 @@ const Hero = () => {
                     });
                   }
                 }}
+                aria-label="View Projects"
               >
                 <span className="relative z-10 flex items-center space-x-2">
                   <FaRocket />
                   <span>View Projects</span>
                 </span>
               </motion.button>
+              <motion.button
+                className="btn-primary flex items-center space-x-2 relative overflow-hidden group"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  const contactSection = document.getElementById('contact');
+                  if (contactSection) {
+                    const offset = 90;
+                    const elementPosition = contactSection.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - offset;
+                    window.scrollTo({
+                      top: offsetPosition,
+                      behavior: 'smooth'
+                    });
+                  }
+                }}
+                aria-label="Hire Me"
+              >
+                <span className="relative z-10 flex items-center space-x-2">
+                  <FaArrowRight />
+                  <span>Hire Me</span>
+                </span>
+              </motion.button>
             </div>
 
             <div className="flex space-x-4 justify-center lg:justify-start">
               <motion.a
-                href="https://github.com"
+                href="https://github.com/yaminibisen"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitHub Profile"
                 className="w-12 h-12 bg-background-card/80 backdrop-blur-sm rounded-full flex items-center justify-center border border-accent-primary/30 text-accent-primary hover:border-accent-primary transition-all duration-300"
                 whileHover={{ 
                   scale: 1.15,
@@ -165,9 +166,10 @@ const Hero = () => {
                 <FaGithub size={20} />
               </motion.a>
               <motion.a
-                href="https://linkedin.com"
+                href="https://linkedin.com/in/yaminibisen"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
                 className="w-12 h-12 bg-background-card/80 backdrop-blur-sm rounded-full flex items-center justify-center border border-accent-primary/30 text-accent-primary hover:border-accent-primary transition-all duration-300"
                 whileHover={{ 
                   scale: 1.15,
