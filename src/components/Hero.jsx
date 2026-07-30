@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { FaGithub, FaLinkedin, FaArrowRight, FaDownload, FaRocket, FaGraduationCap, FaTrophy, FaLaptopCode, FaCertificate } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaInstagram, FaArrowRight, FaDownload, FaRocket, FaGraduationCap, FaTrophy, FaLaptopCode, FaCertificate } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import profileImage from '../profile/Yamini.jpg - Copy.jpeg';
 
@@ -63,8 +63,8 @@ const Hero = () => {
         <div className="gradient-light" style={{ bottom: '20%', left: '30%', animationDelay: '10s' }} />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-24 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <div className="max-w-[1500px] mx-auto px-4 md:px-6 py-16 md:py-24 relative z-10 w-[95%]">
+        <div className="grid lg:grid-cols-[45%_55%] gap-6 md:gap-8 lg:gap-12 items-center">
           {/* Left Side - Text */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -72,26 +72,26 @@ const Hero = () => {
             transition={{ duration: 0.8 }}
             className="order-2 lg:order-1 text-center lg:text-left"
           >
-            <div className="text-text-secondary font-space text-lg mb-4">
+            <div className="text-text-secondary font-space text-lg mb-5">
               Hi, I'm
             </div>
-            <h1 className="font-orbitron font-bold text-4xl md:text-5xl lg:text-7xl text-white mb-4" style={{ textShadow: '0 0 10px rgba(0, 245, 195, 0.3)' }}>
+            <h1 className="font-orbitron font-bold text-4xl md:text-5xl lg:text-6xl text-white mb-5" style={{ textShadow: '0 0 10px rgba(0, 245, 195, 0.3)' }}>
               YAMINI BISEN
             </h1>
-            <div className="font-space text-xl md:text-2xl lg:text-3xl text-accent-primary mb-6 h-12">
+            <div className="font-space text-xl md:text-2xl lg:text-3xl text-accent-primary mb-8 h-12">
               {text}
               <span className="animate-pulse">|</span>
             </div>
-            <p className="text-text-secondary font-space text-base md:text-lg mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="text-text-secondary font-space text-base md:text-lg mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Building scalable and responsive full-stack applications using Java, Spring Boot, React, MySQL, and modern web technologies.
             </p>
             
-            <div className="flex flex-wrap gap-4 mb-8 justify-center lg:justify-start">
+            <div className="flex flex-wrap gap-4 mb-10 justify-center lg:justify-start">
               <motion.a
                 href="/resume/Yamini_Devraj_Bisen_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary flex items-center space-x-2 relative overflow-hidden group"
+                className="btn-primary flex items-center space-x-2 relative overflow-hidden group h-12 px-6"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 aria-label="Download Resume"
@@ -102,7 +102,7 @@ const Hero = () => {
                 </span>
               </motion.a>
               <motion.button
-                className="btn-secondary flex items-center space-x-2 relative overflow-hidden group"
+                className="btn-secondary flex items-center space-x-2 relative overflow-hidden group h-12 px-6"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => {
@@ -125,7 +125,7 @@ const Hero = () => {
                 </span>
               </motion.button>
               <motion.button
-                className="btn-primary flex items-center space-x-2 relative overflow-hidden group"
+                className="btn-primary flex items-center space-x-2 relative overflow-hidden group h-12 px-6"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => {
@@ -140,16 +140,16 @@ const Hero = () => {
                     });
                   }
                 }}
-                aria-label="Hire Me"
+                aria-label="Let's Connect"
               >
                 <span className="relative z-10 flex items-center space-x-2">
                   <FaArrowRight />
-                  <span>Hire Me</span>
+                  <span>Let's Connect</span>
                 </span>
               </motion.button>
             </div>
 
-            <div className="flex space-x-4 justify-center lg:justify-start">
+            <div className="flex space-x-5 justify-center lg:justify-start">
               <motion.a
                 href="https://github.com/yaminibisen"
                 target="_blank"
@@ -180,6 +180,21 @@ const Hero = () => {
               >
                 <FaLinkedin size={20} />
               </motion.a>
+              <motion.a
+                href="https://www.instagram.com/itz_yami_2005/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram Profile"
+                className="w-12 h-12 bg-background-card/80 backdrop-blur-sm rounded-full flex items-center justify-center border border-accent-primary/30 text-accent-primary hover:border-accent-primary transition-all duration-300"
+                whileHover={{ 
+                  scale: 1.15,
+                  rotate: 10,
+                  boxShadow: '0 0 20px rgba(0, 245, 195, 0.4)',
+                }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <FaInstagram size={20} />
+              </motion.a>
             </div>
           </motion.div>
 
@@ -190,7 +205,7 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative order-1 lg:order-2"
           >
-            <div className="glass-card p-6 max-w-sm mx-auto">
+            <div className="glass-card p-6 max-w-md mx-auto">
               {/* Profile Photo */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
@@ -202,8 +217,8 @@ const Hero = () => {
                   <motion.img
                     src={profileImage}
                     alt="Yamini Bisen"
-                    className="w-30 h-30 rounded-full border-2 border-accent-primary/50 object-cover"
-                    style={{ width: '120px', height: '120px' }}
+                    className="w-32 h-32 rounded-full border-2 border-accent-primary/50 object-cover"
+                    style={{ width: '132px', height: '132px' }}
                     whileHover={{ 
                       scale: 1.05,
                       borderColor: 'rgba(0, 245, 195, 0.8)',

@@ -1,9 +1,13 @@
-import { motion } from 'framer-motion';
-import { FaTrophy, FaMedal, FaCertificate, FaHackerrank } from 'react-icons/fa';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FaTrophy, FaMedal, FaEye } from 'react-icons/fa';
+import CertificateModal from './CertificateModal';
 import itvedantCertificate from '../achievements/itvedant.jpg.jpeg';
 import athenuraCertificate from '../achievements/Athnura .jpg.png';
 
 const Achievements = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [currentCertIndex, setCurrentCertIndex] = useState(0);
   const achievements = [
     {
       position: '1st Prize Winner',
@@ -118,8 +122,14 @@ const Achievements = () => {
                 </p>
 
                 {/* View Certificate Button */}
-                <button className="btn-secondary w-full flex items-center justify-center gap-2 text-sm">
-                  <FaCertificate />
+                <button 
+                  onClick={() => {
+                    setCurrentCertIndex(index);
+                    setIsModalOpen(true);
+                  }}
+                  className="btn-secondary w-full flex items-center justify-center gap-2 text-sm cursor-pointer"
+                >
+                  <FaEye />
                   <span>View Certificate</span>
                 </button>
               </div>
@@ -127,6 +137,18 @@ const Achievements = () => {
           );
         })}
       </div>
+
+      <AnimatePresence>
+        {isModalOpen && (
+          <CertificateModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            certificates={achievements}
+            currentIndex={currentCertIndex}
+            setCurrentIndex={setCurrentCertIndex}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };

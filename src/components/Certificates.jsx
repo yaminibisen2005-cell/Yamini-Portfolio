@@ -1,5 +1,7 @@
-import { motion } from 'framer-motion';
-import { FaEye, FaExternalLinkAlt } from 'react-icons/fa';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FaEye } from 'react-icons/fa';
+import CertificateModal from './CertificateModal';
 import javaCertificate from '../certificate/eduskills-java.png';
 import ibmCertificate from '../certificate/ibm.png';
 import jsCertificate from '../certificate/javascript.png';
@@ -8,6 +10,9 @@ import sqlCertificate from '../certificate/sql.png';
 import webDevCertificate from '../certificate/web-development.png';
 
 const Certificates = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [currentCertIndex, setCurrentCertIndex] = useState(0);
+
   const certificates = [
     {
       title: 'Java Full Stack Development Internship',
@@ -114,11 +119,12 @@ const Certificates = () => {
               </p>
 
               {/* Action Button */}
-              <motion.a
-                href={cert.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary flex items-center justify-center space-x-2 text-xs py-2.5 px-4 w-full"
+              <motion.button
+                onClick={() => {
+                  setCurrentCertIndex(index);
+                  setIsModalOpen(true);
+                }}
+                className="btn-primary flex items-center justify-center space-x-2 text-xs py-2.5 px-4 w-full cursor-pointer"
                 aria-label={`View ${cert.title} Certificate`}
                 whileHover={{ 
                   scale: 1.05,
@@ -127,13 +133,25 @@ const Certificates = () => {
                 whileTap={{ scale: 0.95 }}
                 transition={{ duration: 0.2 }}
               >
-                <FaExternalLinkAlt size={14} />
+                <FaEye size={14} />
                 <span>View Certificate</span>
-              </motion.a>
+              </motion.button>
             </div>
           </motion.div>
         ))}
       </div>
+
+      <AnimatePresence>
+        {isModalOpen && (
+          <CertificateModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            certificates={certificates}
+            currentIndex={currentCertIndex}
+            setCurrentIndex={setCurrentCertIndex}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };

@@ -90,7 +90,7 @@ const LoadingScreen = () => {
           setShowReadyMessage(true);
           setTimeout(() => {
             setLoading(false);
-          }, 900);
+          }, 650);
           return 100;
         }
         return prev + 1;
@@ -234,18 +234,24 @@ const LoadingScreen = () => {
                 </motion.div>
               </>
             ) : (
-              /* Website Ready Message */
+              /* Smooth Popup Animation */
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5 }}
-                className="text-3xl md:text-4xl font-space text-accent-primary font-semibold text-center"
-                style={{
-                  textShadow: '0 0 30px rgba(0, 245, 195, 0.8)',
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ 
+                  scale: [0.8, 1.1, 1],
+                  opacity: [0, 1, 1, 0],
                 }}
-              >
-                Website Ready
-              </motion.div>
+                transition={{ 
+                  duration: 0.65,
+                  times: [0, 0.3, 0.7, 1],
+                  ease: 'easeInOut',
+                }}
+                className="w-20 h-20 rounded-full"
+                style={{
+                  background: 'radial-gradient(circle, rgba(0, 245, 195, 0.3) 0%, rgba(0, 245, 195, 0) 70%)',
+                  boxShadow: '0 0 40px rgba(0, 245, 195, 0.5), 0 0 80px rgba(0, 245, 195, 0.3)',
+                }}
+              />
             )}
           </div>
 
