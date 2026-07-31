@@ -4,6 +4,7 @@ import { FaGithub, FaExternalLinkAlt, FaCheck } from 'react-icons/fa';
 import krishiMitraImage from '../project/krishimitra.jpg.png';
 import portfolioImage from '../project/PersonalPorfolio.jpg.png';
 import retailBillingImage from '../project/RetailBillingSoftware.jpg.png';
+import athenuraImage from '../achievements/Athnura .jpg.png';
 
 const sectionVariants = {
   hidden: { opacity: 0, y: 30 },
@@ -89,6 +90,43 @@ const Projects = () => {
       github: 'https://github.com/yaminibisen/retail-billing-software',
       demo: 'https://reta-kappa.vercel.app/',
       image: retailBillingImage,
+      badgeText: 'Featured'
+    },
+    {
+      title: 'Fashion Oasis',
+      role: 'Frontend Developer',
+      description: 'Contributed to the frontend development of a premium handcrafted jewellery e-commerce website during my internship at Athenura. Built responsive UI components, modern layouts, and interactive user experiences using React, Vite, and Tailwind CSS.',
+      tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
+      features: [
+        'Luxury Jewellery UI',
+        'Responsive Design',
+        'Product Categories',
+        'Interactive Components',
+        'Premium Animations',
+        'Mobile Friendly'
+      ],
+      github: 'https://github.com/yaminibisen/fashion-oasis',
+      demo: 'https://fashion-oasis-zeta.vercel.app/',
+      image: athenuraImage,
+      badgeText: 'Athenura Internship'
+    },
+    {
+      title: 'AI Sign Language Translator',
+      role: 'Frontend Developer',
+      description: 'Worked on the frontend of an AI-powered Sign Language Translator during my internship at Athenura. Built responsive interfaces and integrated them with the backend for real-time gesture recognition.',
+      tech: ['React', 'FastAPI', 'Python', 'AI/ML'],
+      features: [
+        'Real-time Detection',
+        'AI Prediction',
+        'Hand Gesture Recognition',
+        'Live Camera Support',
+        'Accessible Interface',
+        'Responsive UI'
+      ],
+      github: 'https://github.com/yaminibisen/sign-language-translator',
+      demo: 'https://ai-sign-language-translator-pro-2hxa.onrender.com/',
+      image: athenuraImage,
+      badgeText: 'Athenura Internship'
     },
     {
       title: 'KrishiMitra – AI Farmer Assistant',
@@ -105,6 +143,7 @@ const Projects = () => {
       github: 'https://github.com/yaminibisen/krishimitra',
       demo: 'https://krishi-mitra-tan.vercel.app/',
       image: krishiMitraImage,
+      badgeText: 'Featured'
     },
     {
       title: 'Personal Portfolio',
@@ -121,6 +160,7 @@ const Projects = () => {
       github: 'https://github.com/yaminibisen/portfolio',
       demo: 'https://yamini-portfolio-y9cd.vercel.app/',
       image: portfolioImage,
+      badgeText: 'Featured'
     },
   ];
 
@@ -145,15 +185,15 @@ const Projects = () => {
           <div className="w-12 h-0.5 bg-gradient-to-r from-accent-primary to-accent-secondary mx-auto rounded-full mt-4" />
         </motion.div>
 
-        {/* Project Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto px-4 justify-items-center">
+        {/* Center-aligned CSS Grid of Equal Height Cards (3x2 Desktop, 2x3 Tablet, 1x5 Mobile) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto px-4 justify-items-center items-stretch">
           {projects.map((project, index) => (
             <motion.div
               key={index}
               variants={itemVariants}
-              className="w-full max-w-[390px]"
+              className="w-full max-w-[390px] flex"
             >
-              <TiltCard className="glass-card overflow-hidden group h-full flex flex-col border border-divider rounded-3xl transition-all duration-300">
+              <TiltCard className="glass-card overflow-hidden group h-full w-full flex flex-col border border-divider rounded-3xl transition-all duration-300">
                 
                 {/* Project Image Panel */}
                 <div className="relative h-52 overflow-hidden bg-black/20">
@@ -166,10 +206,10 @@ const Projects = () => {
                   {/* Subtle overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-background-card via-transparent to-transparent opacity-85" />
                   
-                  {/* Featured Badge */}
+                  {/* Featured / Internship Badge */}
                   <div className="absolute top-4 left-4 px-3 py-1 bg-accent-primary/10 border border-accent-primary/30 backdrop-blur-md rounded-full">
                     <span className="text-[9px] font-space text-accent-primary uppercase tracking-wider font-semibold">
-                      Featured
+                      {project.badgeText}
                     </span>
                   </div>
 
@@ -182,13 +222,20 @@ const Projects = () => {
                   </div>
                 </div>
 
-                {/* Card Content - Increased Padding */}
+                {/* Card Content */}
                 <div className="p-8 flex flex-col justify-between flex-grow space-y-6">
                   <div className="space-y-4">
-                    {/* Card Title: 22-24px, Weight 600 */}
-                    <h3 className="font-orbitron font-semibold text-[22px] text-text-primary group-hover:text-accent-primary transition-colors leading-snug">
-                      {project.title}
-                    </h3>
+                    {/* Card Title */}
+                    <div>
+                      <h3 className="font-orbitron font-semibold text-[22px] text-text-primary group-hover:text-accent-primary transition-colors leading-snug">
+                        {project.title}
+                      </h3>
+                      {project.role && (
+                        <span className="text-[10px] font-space text-accent-secondary font-bold tracking-wider uppercase inline-block mt-1">
+                          {project.role}
+                        </span>
+                      )}
+                    </div>
                     
                     <p className="text-text-secondary font-space text-sm leading-relaxed font-light">
                       {project.description}
@@ -218,7 +265,7 @@ const Projects = () => {
                           className="text-text-secondary font-space text-xs flex items-center font-light leading-tight"
                         >
                           <FaCheck className="text-accent-primary mr-2 flex-shrink-0" size={8} />
-                          <span className="truncate">{feature}</span>
+                          <span className="truncate" title={feature}>{feature}</span>
                         </li>
                       ))}
                     </ul>

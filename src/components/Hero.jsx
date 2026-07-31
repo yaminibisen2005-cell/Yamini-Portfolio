@@ -444,7 +444,7 @@ const Hero = () => {
                 YAMINI BISEN
               </h1>
 
-              <div className="font-space text-xl md:text-2xl text-accent-secondary font-medium h-8 flex items-center justify-center lg:justify-start pt-2">
+              <div className="font-accent italic text-xl md:text-2xl text-accent-secondary font-medium h-8 flex items-center justify-center lg:justify-start pt-2">
                 <span>{text}</span>
                 <span className="w-1 h-6 bg-accent-secondary ml-1 animate-pulse inline-block" />
               </div>

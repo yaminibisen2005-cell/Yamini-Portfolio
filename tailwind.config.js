@@ -27,10 +27,11 @@ export default {
         divider: 'var(--color-border)',
       },
       fontFamily: {
-        space: ['Satoshi', 'Inter', 'sans-serif'], // Map layout font-space to Satoshi
-        orbitron: ['Cabinet Grotesk', 'Manrope', 'sans-serif'], // Map layout font-orbitron to Cabinet Grotesk
-        poppins: ['Satoshi', 'Inter', 'sans-serif'], // Map layout font-poppins to Satoshi
-        mono: ['JetBrains Mono', 'monospace'], // Map layout font-mono to JetBrains Mono
+        space: ['Inter', 'sans-serif'], 
+        orbitron: ['Satoshi', 'sans-serif'], 
+        poppins: ['Inter', 'sans-serif'], 
+        mono: ['JetBrains Mono', 'monospace'], 
+        accent: ['"Playfair Display"', 'serif'],
       },
       animation: {
         'glow': 'glow 3s ease-in-out infinite alternate',

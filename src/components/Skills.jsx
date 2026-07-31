@@ -25,7 +25,7 @@ import {
 } from 'react-icons/si';
 
 // Premium Card Component with Spotlight, Tilt, Progress Bar and Coordinated Animations
-const SkillCard = ({ skill, index, activeTab }) => {
+const SkillCard = ({ skill, index }) => {
   const cardRef = useRef(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [spotlight, setSpotlight] = useState({ x: 0, y: 0 });
@@ -95,21 +95,6 @@ const SkillCard = ({ skill, index, activeTab }) => {
     }
   });
 
-  // Grid positioning for Frontend desktop columns
-  const getGridClasses = () => {
-    if (activeTab !== 'Frontend') return '';
-    // Map: Left Column (0,1,2), Right Column (3,4,5)
-    switch(index) {
-      case 0: return 'lg:col-start-1 lg:row-start-1';
-      case 1: return 'lg:col-start-1 lg:row-start-2';
-      case 2: return 'lg:col-start-1 lg:row-start-3';
-      case 3: return 'lg:col-start-3 lg:row-start-1';
-      case 4: return 'lg:col-start-3 lg:row-start-2';
-      case 5: return 'lg:col-start-3 lg:row-start-3';
-      default: return '';
-    }
-  };
-
   return (
     <motion.div
       ref={cardRef}
@@ -123,7 +108,7 @@ const SkillCard = ({ skill, index, activeTab }) => {
         rotateX: shouldReduceMotion ? 0 : tilt.y,
         rotateY: shouldReduceMotion ? 0 : tilt.x
       }}
-      className={`glass-card border border-divider p-6 shadow-lg relative w-full h-[280px] cursor-pointer transition-colors duration-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] overflow-hidden group ${getGridClasses()}`}
+      className="glass-card border border-divider p-6 shadow-lg relative w-full h-[280px] cursor-pointer transition-colors duration-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] overflow-hidden group"
     >
       {/* Glare Reflection overlay */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[24px]">
@@ -221,139 +206,6 @@ const SkillCard = ({ skill, index, activeTab }) => {
         </div>
 
       </motion.div>
-    </motion.div>
-  );
-};
-
-// Premium Centerpiece Card containing Concentric Activity Rings
-const CenterpieceCard = ({ index }) => {
-  const cardRef = useRef(null);
-  const [spotlight, setSpotlight] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    setSpotlight({ x: mouseX, y: mouseY });
-  };
-
-  const rings = [
-    { name: 'HTML5', value: 95, color: '#E34F26', r: 80, circ: 502 },
-    { name: 'React.js', value: 92, color: '#61DAFB', r: 68, circ: 427 },
-    { name: 'Tailwind CSS', value: 92, color: '#06B6D4', r: 56, circ: 351 },
-    { name: 'CSS3', value: 90, color: '#1572B6', r: 44, circ: 276 },
-    { name: 'JavaScript', value: 88, color: '#F7DF1E', r: 32, circ: 201 },
-    { name: 'Bootstrap', value: 85, color: '#7952B3', r: 20, circ: 125 }
-  ];
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 20, scale: 0.97 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: { 
-        duration: 0.7, 
-        ease: [0.22, 1, 0.36, 1],
-        delay: index * 0.08
-      }
-    }
-  };
-
-  const ringVariants = (val, circ) => ({
-    hidden: { strokeDashoffset: circ },
-    visible: {
-      strokeDashoffset: circ - (circ * val) / 100,
-      transition: { duration: 1.5, ease: [0.22, 1, 0.36, 1], delay: 0.4 }
-    }
-  });
-
-  return (
-    <motion.div
-      ref={cardRef}
-      variants={cardVariants}
-      onMouseMove={handleMouseMove}
-      whileHover="hover"
-      className="glass-card border border-divider p-8 shadow-lg relative w-full h-full min-h-[480px] lg:min-h-full flex flex-col justify-between cursor-pointer transition-colors duration-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] overflow-hidden lg:col-start-2 lg:row-start-1 lg:row-span-3 md:col-span-2 lg:col-span-1"
-    >
-      {/* Glare reflection */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[24px]">
-        <motion.div 
-          variants={{
-            hover: {
-              x: ['-100%', '100%'],
-              transition: { duration: 1.5, ease: 'easeInOut' }
-            }
-          }}
-          className="absolute top-0 bottom-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12"
-        />
-      </div>
-
-      {/* Spotlight */}
-      <div 
-        className="absolute inset-0 opacity-0 hover:opacity-100 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0"
-        style={{
-          background: `radial-gradient(160px circle at ${spotlight.x}px ${spotlight.y}px, rgba(52, 211, 153, 0.08), transparent)`
-        }}
-      />
-
-      <div className="flex flex-col h-full justify-between relative z-10 space-y-6">
-        <div>
-          <h4 className="font-orbitron font-extrabold text-sm text-text-primary uppercase tracking-widest text-center">
-            Skill Analysis
-          </h4>
-          <p className="text-[10px] font-space text-text-secondary mt-1 text-center font-normal leading-none">
-            Concentric Activity Rings
-          </p>
-        </div>
-
-        {/* Dynamic Concentric Rings SVG */}
-        <div className="flex items-center justify-center flex-grow py-4">
-          <svg className="w-48 h-48 md:w-56 md:h-56 transform -rotate-90" viewBox="0 0 200 200">
-            {rings.map((ring, rIdx) => (
-              <g key={rIdx}>
-                {/* Backing track */}
-                <circle
-                  cx="100"
-                  cy="100"
-                  r={ring.r}
-                  stroke="currentColor"
-                  className="text-divider/30"
-                  strokeWidth="5"
-                  fill="transparent"
-                />
-                {/* Glowing progress ring */}
-                <motion.circle
-                  cx="100"
-                  cy="100"
-                  r={ring.r}
-                  stroke={ring.color}
-                  strokeWidth="5"
-                  fill="transparent"
-                  strokeLinecap="round"
-                  strokeDasharray={ring.circ}
-                  variants={ringVariants(ring.value, ring.circ)}
-                  className="origin-center"
-                />
-              </g>
-            ))}
-          </svg>
-        </div>
-
-        {/* Legend listing values */}
-        <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 pt-2 border-t border-divider/60">
-          {rings.map((ring, rIdx) => (
-            <div key={rIdx} className="flex items-center justify-between text-[11px] font-space">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: ring.color }} />
-                <span className="text-text-secondary font-medium leading-none">{ring.name}</span>
-              </div>
-              <span className="text-accent-primary font-mono font-bold leading-none">{ring.value}%</span>
-            </div>
-          ))}
-        </div>
-      </div>
     </motion.div>
   );
 };
@@ -530,21 +382,18 @@ const Skills = () => {
           })}
         </motion.div>
 
-        {/* Staggered Cards Grid Panel (Re-staggers when activeTab changes) */}
+        {/* Center-aligned CSS Grid of Equal Height Cards (3x2 Desktop, 2x3 Tablet, 1x6 Mobile) */}
         <motion.div 
           key={activeTab}
           initial="hidden"
           animate="visible"
           variants={gridContainerVariants}
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 max-w-5xl mx-auto px-4 relative z-10"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto px-4 relative z-10 justify-items-center items-stretch"
           style={{ transformStyle: "preserve-3d" }}
         >
           {skillData[activeTab].map((skill, skillIdx) => (
-            <SkillCard key={skill.name} skill={skill} index={skillIdx} activeTab={activeTab} />
+            <SkillCard key={skill.name} skill={skill} index={skillIdx} />
           ))}
-
-          {/* Render Centerpiece activity rings ONLY when activeTab is Frontend */}
-          {activeTab === 'Frontend' && <CenterpieceCard index={6} />}
         </motion.div>
 
       </div>
