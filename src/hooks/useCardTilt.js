@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 
 const useCardTilt = () => {
   const [rotateX, setRotateX] = useState(0);

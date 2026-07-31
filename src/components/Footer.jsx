@@ -8,7 +8,7 @@ const Footer = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 500);
+      setShowBackToTop(window.scrollY > 400);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -19,267 +19,192 @@ const Footer = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleScrollToSection = (e, id) => {
+    e.preventDefault();
+    const element = document.getElementById(id);
+    if (element) {
+      const offset = 80;
+      const position = element.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: position, behavior: 'smooth' });
+    }
+  };
+
+  const quickLinks = [
+    { name: 'Home', id: 'home' },
+    { name: 'About', id: 'about' },
+    { name: 'Education', id: 'education' },
+    { name: 'Skills', id: 'skills' },
+    { name: 'Projects', id: 'projects' },
+    { name: 'Certifications', id: 'certificates' },
+    { name: 'Achievements', id: 'achievements' },
+    { name: 'Contact', id: 'contact' },
+  ];
+
   const socialLinks = [
-    {
-      icon: FaGithub,
-      href: 'https://github.com/yaminibisen',
-      label: 'GitHub',
-    },
-    {
-      icon: FaLinkedin,
-      href: 'https://linkedin.com/in/yaminibisen',
-      label: 'LinkedIn',
-    },
-    {
-      icon: FaInstagram,
-      href: 'https://instagram.com/yaminibisen',
-      label: 'Instagram',
-    },
-    {
-      icon: FaEnvelope,
-      href: 'mailto:yaminibisen2005@gmail.com',
-      label: 'Email',
-    },
-    {
-      icon: FaFileDownload,
-      href: '/resume/Yamini_Devraj_Bisen_Resume.pdf',
-      label: 'Resume',
-      download: true,
-    },
+    { icon: FaGithub, href: 'https://github.com/yaminibisen', label: 'GitHub' },
+    { icon: FaLinkedin, href: 'https://linkedin.com/in/yaminibisen', label: 'LinkedIn' },
+    { icon: FaInstagram, href: 'https://www.instagram.com/itz_yami_2005/', label: 'Instagram' },
+    { icon: FaEnvelope, href: 'mailto:yaminibisen2005@gmail.com', label: 'Email' },
+    { icon: FaFileDownload, href: '/resume/Yamini_Devraj_Bisen_Resume.pdf', label: 'Resume', download: true },
   ];
 
   return (
-    <footer className="glass border-t border-accent-primary/30 relative overflow-hidden">
-      {/* Matrix Particles */}
-      <div className="absolute inset-0 opacity-20 pointer-events-none">
-        {[...Array(10)].map((_, i) => (
+    <footer className="glass border-t border-white/5 relative overflow-hidden bg-background-dark/95 py-12">
+      {/* Background ambient particles */}
+      <div className="absolute inset-0 opacity-5 pointer-events-none">
+        {[...Array(8)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-1 h-1 bg-accent-primary rounded-full"
+            className="absolute w-1 h-1 bg-accent-primary rounded-full animate-pulse"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-              animation: `float ${3 + Math.random() * 2}s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 2}s`,
+              animationDelay: `${Math.random() * 3}s`,
             }}
           />
         ))}
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-16 relative z-10">
-        <div className="grid lg:grid-cols-3 gap-12">
-          {/* LEFT SECTION - Logo & Branding */}
-          <div className="text-center lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <motion.img
+      <div className="max-w-7xl mx-auto px-8 md:px-16 py-10 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 items-start">
+          
+          {/* Section 1: Logo & Availability */}
+          <div className="space-y-6">
+            <div className="flex items-center space-x-3">
+              <img
                 src={logoImage}
                 alt="YB Logo"
-                className="object-contain mx-auto lg:mx-0 mb-6"
-                style={{ width: '80px', height: '80px' }}
-                whileHover={{ 
-                  scale: 1.1,
-                  rotate: 5,
-                }}
-                transition={{ duration: 0.3 }}
+                className="w-10 h-10 object-contain"
               />
-              <h3 className="font-orbitron font-bold text-2xl text-white mb-2">
-                Yamini Bisen
-              </h3>
-              <p className="text-accent-primary font-space text-base mb-4 font-semibold">
-                Aspiring Java Full Stack Developer
-              </p>
-              <p className="text-text-secondary font-space text-sm leading-relaxed max-w-sm mx-auto lg:mx-0">
-                Building scalable, modern, and responsive web applications using Java, Spring Boot, React, and MySQL.
-              </p>
-            </motion.div>
+              <span className="font-orbitron font-bold text-base text-white tracking-widest uppercase">
+                YAMINI BISEN
+              </span>
+            </div>
+            <p className="text-text-secondary font-space text-xs leading-relaxed font-light">
+              Aspiring Java Full Stack Developer building scalable architectures, clean codebases, and premium user experiences.
+            </p>
+            {/* Pulsing badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-accent-primary/5 border border-white/5 rounded-full">
+              <span className="w-1.5 h-1.5 bg-accent-primary rounded-full animate-pulse" />
+              <span className="text-accent-primary font-space text-[9px] uppercase tracking-wider font-semibold">Available for Hire</span>
+            </div>
           </div>
 
-          {/* CENTER SECTION - Quick Contact */}
-          <div className="text-center lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <h4 className="font-orbitron font-bold text-xl text-white mb-6">
-                Quick Contact
-              </h4>
-              <div className="space-y-4">
-                <motion.a
-                  href="https://maps.google.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center lg:justify-start gap-3 text-text-secondary font-space text-sm p-3 rounded-xl bg-background-card/40 backdrop-blur-sm border border-accent-primary/20 hover:border-accent-primary/50 transition-all duration-300"
-                  whileHover={{ 
-                    scale: 1.02,
-                    x: 5,
-                  }}
-                  aria-label="Location"
-                >
-                  <span className="text-accent-primary text-lg">📍</span>
-                  <span className="text-white">Gondia, Maharashtra - 441601</span>
-                </motion.a>
-                <motion.a
-                  href="tel:+917972766519"
-                  className="flex items-center justify-center lg:justify-start gap-3 text-text-secondary font-space text-sm p-3 rounded-xl bg-background-card/40 backdrop-blur-sm border border-accent-primary/20 hover:border-accent-primary/50 transition-all duration-300"
-                  whileHover={{ 
-                    scale: 1.02,
-                    x: 5,
-                  }}
-                  aria-label="Phone"
-                >
-                  <span className="text-accent-primary text-lg">📞</span>
-                  <span className="text-white">+91 7972766519</span>
-                </motion.a>
-                <motion.a
-                  href="mailto:yaminibisen2005@gmail.com"
-                  className="flex items-center justify-center lg:justify-start gap-3 text-text-secondary font-space text-sm p-3 rounded-xl bg-background-card/40 backdrop-blur-sm border border-accent-primary/20 hover:border-accent-primary/50 transition-all duration-300"
-                  whileHover={{ 
-                    scale: 1.02,
-                    x: 5,
-                  }}
-                  aria-label="Email"
-                >
-                  <span className="text-accent-primary text-lg">✉</span>
-                  <span className="text-white">yaminibisen2005@gmail.com</span>
-                </motion.a>
-              </div>
-            </motion.div>
+          {/* Section 2: Quick Navigation Links */}
+          <div className="space-y-4">
+            <h4 className="font-orbitron font-bold text-xs text-white tracking-wider uppercase">
+              Quick Links
+            </h4>
+            <ul className="grid grid-cols-2 gap-2">
+              {quickLinks.map((link, idx) => (
+                <li key={idx}>
+                  <a
+                    href={`#${link.id}`}
+                    onClick={(e) => handleScrollToSection(e, link.id)}
+                    className="text-text-secondary hover:text-accent-primary font-space text-xs transition-colors duration-300 flex items-center gap-1 group font-light"
+                  >
+                    <span className="text-accent-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">›</span>
+                    <span>{link.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* RIGHT SECTION - Social Links & Available For */}
-          <div className="text-center lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              <h4 className="font-orbitron font-bold text-xl text-white mb-6">
-                Connect
-              </h4>
-              <div className="flex flex-wrap gap-4 justify-center lg:justify-start mb-8">
-                {socialLinks.map((link, index) => {
-                  const Icon = link.icon;
-                  return (
-                    <motion.a
-                      key={index}
-                      href={link.href}
-                      target={link.label === 'Email' ? undefined : '_blank'}
-                      rel="noopener noreferrer"
-                      download={link.download ? true : undefined}
-                      className="w-12 h-12 bg-background-card/80 backdrop-blur-sm rounded-full flex items-center justify-center border border-accent-primary/30 text-accent-primary hover:border-accent-primary transition-all duration-300"
-                      aria-label={link.label}
-                      whileHover={{ 
-                        scale: 1.15,
-                        rotate: 10,
-                        boxShadow: '0 0 25px rgba(0, 245, 195, 0.5)',
-                      }}
-                      whileTap={{ scale: 0.9 }}
-                      initial={{ opacity: 0, scale: 0 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.4, delay: 0.5 + index * 0.1 }}
-                    >
-                      <Icon size={20} />
-                    </motion.a>
-                  );
-                })}
+          {/* Section 3: Contact Info */}
+          <div className="space-y-4">
+            <h4 className="font-orbitron font-bold text-xs text-white tracking-wider uppercase">
+              Contact
+            </h4>
+            <div className="space-y-3 text-xs font-space text-text-secondary font-light">
+              <div className="flex items-center gap-2.5">
+                <span>📍</span>
+                <span className="text-white/90">Gondia, Maharashtra - 441601</span>
               </div>
+              <div className="flex items-center gap-2.5">
+                <span>📞</span>
+                <a href="tel:+917972766519" className="text-white/90 hover:text-accent-primary transition-colors">
+                  +91 7972766519
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <span>✉</span>
+                <a href="mailto:yaminibisen2005@gmail.com" className="text-white/90 hover:text-accent-primary transition-colors">
+                  yaminibisen2005@gmail.com
+                </a>
+              </div>
+            </div>
+          </div>
 
-              {/* Available For Section */}
-              <div className="glass-card p-5 rounded-2xl border border-accent-primary/30">
-                <h5 className="font-orbitron font-bold text-white text-sm mb-4">
-                  Available For
-                </h5>
-                <div className="space-y-3">
-                  <motion.div
-                    className="flex items-center gap-3 text-text-secondary font-space text-sm"
-                    whileHover={{ x: 5 }}
-                    transition={{ duration: 0.2 }}
+          {/* Section 4: Socials & Availability Badge Card */}
+          <div className="space-y-5">
+            <h4 className="font-orbitron font-bold text-xs text-white tracking-wider uppercase">
+              Social Channels
+            </h4>
+            <div className="flex flex-wrap gap-2">
+              {socialLinks.map((social, sIdx) => {
+                const Icon = social.icon;
+                return (
+                  <motion.a
+                    key={sIdx}
+                    href={social.href}
+                    target={social.label === 'Email' ? undefined : '_blank'}
+                    rel="noopener noreferrer"
+                    download={social.download ? true : undefined}
+                    className="w-9 h-9 rounded-xl bg-background-card border border-white/5 text-text-secondary flex items-center justify-center hover:border-accent-primary hover:text-accent-primary transition-all duration-300"
+                    aria-label={social.label}
+                    whileHover={{ 
+                      scale: 1.05,
+                      y: -1.5
+                    }}
+                    whileTap={{ scale: 0.95 }}
                   >
-                    <FaCheck className="text-accent-primary" size={14} />
-                    <span>Full-Time Opportunities</span>
-                  </motion.div>
-                  <motion.div
-                    className="flex items-center gap-3 text-text-secondary font-space text-sm"
-                    whileHover={{ x: 5 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <FaCheck className="text-accent-primary" size={14} />
-                    <span>Internships</span>
-                  </motion.div>
-                  <motion.div
-                    className="flex items-center gap-3 text-text-secondary font-space text-sm"
-                    whileHover={{ x: 5 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <FaCheck className="text-accent-primary" size={14} />
-                    <span>Freelance Projects</span>
-                  </motion.div>
+                    <Icon size={14} />
+                  </motion.a>
+                );
+              })}
+            </div>
+
+            {/* Check markers */}
+            <div className="p-4 border border-white/5 rounded-2xl bg-background-lighter/10 space-y-1.5">
+              {['Full-Time Job Roles', 'Internships', 'Freelance Work'].map((item, idx) => (
+                <div key={idx} className="flex items-center gap-2 text-text-secondary font-space text-[10px] font-light">
+                  <FaCheck className="text-accent-primary flex-shrink-0" size={8} />
+                  <span>{item}</span>
                 </div>
-              </div>
-            </motion.div>
+              ))}
+            </div>
           </div>
+
         </div>
 
-        {/* Footer Bottom */}
-        <div className="mt-12 pt-8 border-t border-accent-primary/20">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="font-space text-text-secondary text-sm text-center md:text-left">
-              © 2026 Yamini Bisen. All Rights Reserved.
-            </p>
-            <p className="font-space text-text-secondary text-sm text-center md:text-right">
-              Designed & Developed with <span className="text-accent-primary">❤️</span> using React, Vite & Tailwind CSS
-            </p>
-          </div>
+        {/* Divider & Copyright */}
+        <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="font-space text-text-muted text-[11px] text-center md:text-left font-light">
+            © 2026 Yamini Bisen. All Rights Reserved.
+          </p>
+          <p className="font-space text-text-muted text-[11px] text-center md:text-right font-light">
+            Designed & Engineered with <span className="text-accent-primary">❤️</span> using React, Vite & Tailwind CSS.
+          </p>
         </div>
+
       </div>
 
-      {/* Premium Back to Top Button */}
+      {/* Floating Back to Top Button - 0.4s Duration */}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button
             onClick={scrollToTop}
-            className="fixed bottom-8 right-8 w-16 h-16 bg-gradient-to-br from-accent-primary to-accent-secondary rounded-full flex items-center justify-center text-background-dark border-2 border-accent-primary/50 z-50 shadow-lg shadow-accent-primary/30"
-            aria-label="Back to top"
-            initial={{ opacity: 0, scale: 0, y: 50 }}
-            animate={{ 
-              opacity: 1, 
-              scale: 1, 
-              y: 0,
-            }}
-            exit={{ 
-              opacity: 0, 
-              scale: 0, 
-              y: 50,
-            }}
-            whileHover={{ 
-              scale: 1.15,
-              boxShadow: '0 0 40px rgba(0, 245, 195, 0.8), 0 0 60px rgba(0, 245, 195, 0.4)',
-            }}
+            className="fixed bottom-6 right-6 w-11 h-11 bg-gradient-to-br from-accent-primary to-accent-secondary rounded-full flex items-center justify-center text-background-dark border border-white/8 z-50 shadow-md cursor-pointer"
+            aria-label="Scroll back to top"
+            initial={{ opacity: 0, scale: 0, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0, y: 20 }}
+            transition={{ duration: 0.4 }}
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            transition={{
-              type: 'spring',
-              stiffness: 400,
-              damping: 17,
-            }}
           >
-            <motion.div
-              animate={{ 
-                y: [0, -5, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: 'loop',
-                ease: 'easeInOut',
-              }}
-            >
-              <FaArrowUp className="text-2xl" />
-            </motion.div>
+            <FaArrowUp size={14} />
           </motion.button>
         )}
       </AnimatePresence>

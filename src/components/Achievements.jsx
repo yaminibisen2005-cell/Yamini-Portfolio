@@ -1,13 +1,47 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { FaTrophy, FaMedal, FaEye } from 'react-icons/fa';
 import CertificateModal from './CertificateModal';
 import itvedantCertificate from '../achievements/itvedant.jpg.jpeg';
 import athenuraCertificate from '../achievements/Athnura .jpg.png';
 
+const sectionVariants = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.25, 1, 0.5, 1],
+      staggerChildren: 0.15
+    }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 25 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.25, 1, 0.5, 1]
+    }
+  }
+};
+
 const Achievements = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentCertIndex, setCurrentCertIndex] = useState(0);
+  const containerRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "center center"]
+  });
+
+  const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+
   const achievements = [
     {
       position: '1st Prize Winner',
@@ -36,106 +70,152 @@ const Achievements = () => {
   ];
 
   return (
-    <section id="achievements" className="section">
-      <h2 className="section-title">Achievements</h2>
-      
-      <div className="grid md:grid-cols-2 gap-8">
-        {achievements.map((achievement, index) => {
-          const Icon = achievement.icon;
-          return (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="glass-card overflow-hidden group"
-              whileHover={{
-                borderColor: 'rgba(0, 245, 195, 0.5)',
-                boxShadow: '0 0 30px rgba(0, 245, 195, 0.2)',
-                scale: 1.02,
-              }}
-            >
-              {/* Certificate Image */}
-              <div className="relative h-48 overflow-hidden">
-                <motion.img
-                  src={achievement.certificate}
-                  alt={`${achievement.event} Certificate`}
-                  className="w-full h-full object-cover"
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ duration: 0.5 }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background-card to-transparent opacity-70" />
-                
-                {/* Hackathon Badge */}
-                <div className="absolute top-4 right-4 px-3 py-1 bg-background-card/90 backdrop-blur-sm rounded-full text-2xl border border-accent-primary/30">
-                  {achievement.badge}
-                </div>
-              </div>
+    <motion.section 
+      id="achievements" 
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-120px" }}
+      variants={sectionVariants}
+      className="section relative overflow-hidden bg-background-dark py-28"
+    >
+      <div className="relative z-10 space-y-16">
+        
+        {/* Section Header */}
+        <motion.div className="section-subtitle-container" variants={itemVariants}>
+          <span className="section-tagline">RECOGNITION</span>
+          <p className="section-tagline-desc">National hackathons and developer honors.</p>
+          <h2 className="section-title flex items-center gap-2 justify-center">
+            <span>🏆</span> Achievements & Hackathons
+          </h2>
+          <div className="w-12 h-0.5 bg-gradient-to-r from-accent-primary to-accent-secondary mx-auto rounded-full mt-4" />
+        </motion.div>
 
-              <div className="p-6">
-                {/* Position with Icon */}
-                <div className="flex items-center gap-3 mb-4">
-                  <div 
-                    className="w-12 h-12 rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: `${achievement.accent}20`, border: `2px solid ${achievement.accent}` }}
-                  >
-                    <Icon size={20} style={{ color: achievement.accent }} />
-                  </div>
-                  <div>
-                    <h3 
-                      className="font-orbitron font-bold text-lg"
-                      style={{ color: achievement.accent }}
-                    >
-                      {achievement.position}
-                    </h3>
-                    <span className="font-space text-text-secondary text-sm">{achievement.year}</span>
-                  </div>
-                </div>
+        {/* Timeline Grid layout */}
+        <div ref={containerRef} className="relative max-w-4xl mx-auto px-4">
+          
+          {/* Static gray timeline track */}
+          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-[2px] bg-white/5 -translate-x-1/2" />
 
-                {/* Event */}
-                <div className="mb-4">
-                  <span className="font-space text-accent-primary text-sm font-semibold">
-                    {achievement.event}
-                  </span>
-                </div>
+          {/* Growing vertical timeline connector line */}
+          <motion.div 
+            className="absolute left-8 md:left-1/2 top-0 bottom-0 w-[2px] bg-accent-primary -translate-x-1/2 origin-top"
+            style={{ scaleY }}
+          />
 
-                {/* Team */}
-                <div className="mb-3">
-                  <span className="font-space text-text-secondary text-xs">Team: </span>
-                  <span className="font-space text-white text-sm font-medium">
-                    {achievement.team}
-                  </span>
-                </div>
+          <div className="space-y-12">
+            {achievements.map((achievement, index) => {
+              const Icon = achievement.icon;
+              const isEven = index % 2 === 0;
 
-                {/* Project */}
-                <div className="mb-4">
-                  <span className="font-space text-text-secondary text-xs">Project: </span>
-                  <span className="font-space text-white text-sm font-medium">
-                    {achievement.project}
-                  </span>
-                </div>
-
-                {/* Description */}
-                <p className="text-text-secondary font-space text-sm leading-relaxed mb-6">
-                  {achievement.description}
-                </p>
-
-                {/* View Certificate Button */}
-                <button 
-                  onClick={() => {
-                    setCurrentCertIndex(index);
-                    setIsModalOpen(true);
-                  }}
-                  className="btn-secondary w-full flex items-center justify-center gap-2 text-sm cursor-pointer"
+              return (
+                <div 
+                  key={index} 
+                  className={`flex flex-col md:flex-row items-start relative ${
+                    isEven ? 'md:flex-row-reverse' : ''
+                  }`}
                 >
-                  <FaEye />
-                  <span>View Certificate</span>
-                </button>
-              </div>
-            </motion.div>
-          );
-        })}
+                  
+                  {/* Timeline Badge Node - Pulsing softly */}
+                  <div className="absolute left-8 md:left-1/2 top-6 -translate-x-1/2 z-20 flex items-center justify-center">
+                    <motion.div
+                      className="w-10 h-10 rounded-full bg-background-card border border-divider flex items-center justify-center shadow-md cursor-pointer hover:border-accent-primary/50 transition-colors"
+                      onClick={() => {
+                        setCurrentCertIndex(index);
+                        setIsModalOpen(true);
+                      }}
+                      aria-label={`View ${achievement.event} Certificate`}
+                      animate={{ 
+                        boxShadow: [
+                          '0 0 0 0px rgba(52,211,153,0.1)', 
+                          '0 0 0 6px rgba(52,211,153,0)', 
+                          '0 0 0 0px rgba(52,211,153,0)'
+                        ] 
+                      }}
+                      transition={{ repeat: Infinity, duration: 3, delay: index * 0.5 }}
+                    >
+                      <Icon size={14} style={{ color: achievement.accent }} />
+                    </motion.div>
+                  </div>
+
+                  {/* Spacer helper for timeline alignment */}
+                  <div className="hidden md:block w-1/2" />
+
+                  {/* Achievement Card Wrapper */}
+                  <motion.div
+                    variants={itemVariants}
+                    className="w-full md:w-[45%] pl-16 md:pl-0"
+                  >
+                    <motion.div
+                      whileHover={{ 
+                        y: -4,
+                        borderColor: 'rgba(52, 211, 153, 0.125)',
+                        boxShadow: '0 8px 30px rgba(0, 0, 0, 0.2)',
+                      }}
+                      className="glass-card overflow-hidden border border-divider rounded-3xl flex flex-col justify-between"
+                    >
+                      {/* Image panel with badge */}
+                      <div className="relative h-44 overflow-hidden bg-black/15 border-b border-divider">
+                        <img
+                          src={achievement.certificate}
+                          alt={`${achievement.event} Certificate`}
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-background-card/90 to-transparent" />
+                        <span className="absolute top-4 right-4 text-2xl drop-shadow-md">
+                          {achievement.badge}
+                        </span>
+                      </div>
+
+                      {/* Info body - Increased Padding */}
+                      <div className="p-6 md:p-8 space-y-4">
+                        <div>
+                          <span 
+                            className="font-orbitron font-extrabold text-sm tracking-wide block mb-1"
+                            style={{ color: achievement.accent }}
+                          >
+                            {achievement.position}
+                          </span>
+                          <h3 className="font-space font-semibold text-text-primary text-base leading-snug">
+                            {achievement.event}
+                          </h3>
+                        </div>
+
+                        <div className="space-y-1.5 text-xs font-space font-light text-text-secondary">
+                          <div>
+                            <span className="text-text-primary font-medium">Team:</span> {achievement.team}
+                          </div>
+                          <div>
+                            <span className="text-text-primary font-medium">Project:</span> {achievement.project}
+                          </div>
+                        </div>
+
+                        <p className="text-text-secondary font-space text-[11px] leading-relaxed font-light">
+                          {achievement.description}
+                        </p>
+
+                        {/* Action view button */}
+                        <button
+                          onClick={() => {
+                            setCurrentCertIndex(index);
+                            setIsModalOpen(true);
+                          }}
+                          className="btn-secondary w-full flex items-center justify-center gap-2 text-xs py-2.5 rounded-xl cursor-pointer"
+                        >
+                          <FaEye size={12} />
+                          <span>View Certificate</span>
+                        </button>
+                      </div>
+
+                    </motion.div>
+                  </motion.div>
+
+                </div>
+              );
+            })}
+          </div>
+
+        </div>
+
       </div>
 
       <AnimatePresence>
@@ -149,7 +229,7 @@ const Achievements = () => {
           />
         )}
       </AnimatePresence>
-    </section>
+    </motion.section>
   );
 };
 

@@ -1,5 +1,30 @@
 import { motion } from 'framer-motion';
 
+const sectionVariants = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.25, 1, 0.5, 1],
+      staggerChildren: 0.15
+    }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 25 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.25, 1, 0.5, 1]
+    }
+  }
+};
+
 const Experience = () => {
   const experience = {
     title: 'Frontend Developer Intern',
@@ -20,28 +45,40 @@ const Experience = () => {
   };
 
   return (
-    <section id="experience" className="section">
-      <h2 className="section-title">Experience</h2>
+    <motion.section 
+      id="experience" 
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-120px" }}
+      variants={sectionVariants}
+      className="section bg-background-dark py-28"
+    >
+      {/* Section Header */}
+      <motion.div className="section-subtitle-container" variants={itemVariants}>
+        <span className="section-tagline">EXPERIENCE</span>
+        <p className="section-tagline-desc">Industry internships & work experience.</p>
+        <h2 className="section-title flex items-center gap-2 justify-center">
+          <span>💼</span> Professional Experience
+        </h2>
+        <div className="w-12 h-0.5 bg-gradient-to-r from-accent-primary to-accent-secondary mx-auto rounded-full mt-4" />
+      </motion.div>
       
       <div className="max-w-[1400px] mx-auto px-4">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="glass-card p-10 md:p-12 relative overflow-hidden rounded-3xl"
+          variants={itemVariants}
+          className="glass-card p-8 md:p-12 relative overflow-hidden rounded-3xl border border-divider"
           whileHover={{
-            y: -8,
-            borderColor: 'rgba(0, 245, 195, 0.5)',
-            boxShadow: '0 0 30px rgba(0, 245, 195, 0.2)',
+            y: -4,
+            borderColor: 'rgba(52, 211, 153, 0.125)',
+            boxShadow: '0 8px 30px rgba(0, 0, 0, 0.2)',
           }}
         >
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-8 pb-6 border-b border-accent-primary/20">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6 pb-6 border-b border-divider">
             <div className="flex items-center gap-4">
               <div className="text-4xl">💼</div>
               <div>
-                <h3 className="font-orbitron font-bold text-2xl text-white mb-1">
+                <h3 className="font-orbitron font-semibold text-2xl text-text-primary mb-1">
                   {experience.title}
                 </h3>
                 <div className="text-accent-primary font-space text-lg font-semibold">
@@ -50,14 +87,14 @@ const Experience = () => {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <span className="px-4 py-2 bg-green-500/20 text-green-400 rounded-full text-sm font-space border border-green-500/30 flex items-center gap-2">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+              <span className="px-3.5 py-1.5 bg-accent-primary/5 text-accent-primary rounded-full text-xs font-space border border-divider flex items-center gap-2">
+                <span className="w-1.5 h-1.5 bg-accent-primary rounded-full animate-pulse"></span>
                 Currently Working
               </span>
             </div>
           </div>
 
-          <div className="text-text-secondary font-space text-sm mb-8 flex items-center gap-4">
+          <div className="text-text-secondary font-space text-xs mb-8 flex items-center gap-3 font-light">
             <span>📍 {experience.location}</span>
             <span>•</span>
             <span>📅 {experience.duration}</span>
@@ -68,58 +105,50 @@ const Experience = () => {
           {/* Two Column Layout */}
           <div className="grid md:grid-cols-[65%_35%] gap-8">
             {/* Left Column */}
-            <div className="space-y-8">
+            <div className="space-y-6">
               {/* About */}
-              <div>
-                <h4 className="font-orbitron font-bold text-lg text-white mb-3">
+              <div className="space-y-2">
+                <h4 className="font-orbitron font-semibold text-base text-text-primary uppercase tracking-wider">
                   About the Internship
                 </h4>
-                <p className="text-text-secondary font-space text-sm leading-relaxed">
+                <p className="text-text-secondary font-space text-sm leading-relaxed font-light">
                   {experience.description}
                 </p>
               </div>
 
               {/* Responsibilities */}
-              <div>
-                <h4 className="font-orbitron font-bold text-lg text-white mb-4">
+              <div className="space-y-3">
+                <h4 className="font-orbitron font-semibold text-base text-text-primary uppercase tracking-wider">
                   Responsibilities
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {experience.responsibilities.map((responsibility, index) => (
-                    <motion.div
+                    <div
                       key={index}
-                      initial={{ opacity: 0, y: 10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.1 }}
-                      className="glass-card p-3 flex items-center gap-3 hover:border-accent-primary/50 transition-colors duration-300"
+                      className="glass-card p-4 flex items-center gap-3 border border-divider rounded-2xl hover:border-accent-primary/10 transition-colors duration-300"
                     >
-                      <span className="text-accent-primary text-lg">✔</span>
-                      <span className="text-text-secondary font-space text-sm">
+                      <span className="text-accent-primary text-xs">✔</span>
+                      <span className="text-text-secondary font-space text-xs font-light">
                         {responsibility}
                       </span>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               </div>
 
               {/* Technologies */}
-              <div>
-                <h4 className="font-orbitron font-bold text-lg text-white mb-4">
+              <div className="space-y-3">
+                <h4 className="font-orbitron font-semibold text-base text-text-primary uppercase tracking-wider">
                   Technologies Used
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {experience.technologies.map((tech, index) => (
-                    <motion.span
+                    <span
                       key={index}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.3, delay: index * 0.05 }}
-                      className="px-4 py-2 bg-accent-primary/10 text-accent-primary rounded-full text-sm font-space border border-accent-primary/20 hover:border-accent-primary/50 hover:bg-accent-primary/20 transition-all duration-300"
+                      className="px-3 py-1 bg-background-dark border border-divider hover:border-accent-primary/20 text-text-secondary rounded-xl text-xs font-space font-light transition-colors duration-300"
                     >
                       {tech}
-                    </motion.span>
+                    </span>
                   ))}
                 </div>
               </div>
@@ -127,97 +156,50 @@ const Experience = () => {
 
             {/* Right Column - Info Cards */}
             <div className="space-y-4">
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="glass-card p-4"
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xl">🏢</span>
-                  <span className="text-text-secondary font-space text-xs">Company</span>
+              <div className="glass-card p-5 border border-divider rounded-2xl">
+                <div className="flex items-center gap-3 mb-1">
+                  <span className="text-lg">🏢</span>
+                  <span className="text-text-muted font-space text-[10px] uppercase tracking-wider font-semibold">Company</span>
                 </div>
-                <div className="text-white font-space font-semibold">
+                <div className="text-text-primary font-space text-sm font-semibold">
                   {experience.company}
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="glass-card p-4"
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xl">📍</span>
-                  <span className="text-text-secondary font-space text-xs">Location</span>
+              <div className="glass-card p-5 border border-divider rounded-2xl">
+                <div className="flex items-center gap-3 mb-1">
+                  <span className="text-lg">📍</span>
+                  <span className="text-text-muted font-space text-[10px] uppercase tracking-wider font-semibold">Location</span>
                 </div>
-                <div className="text-white font-space font-semibold">
+                <div className="text-text-primary font-space text-sm font-semibold">
                   {experience.location}
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="glass-card p-4"
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xl">📅</span>
-                  <span className="text-text-secondary font-space text-xs">Duration</span>
+              <div className="glass-card p-5 border border-divider rounded-2xl">
+                <div className="flex items-center gap-3 mb-1">
+                  <span className="text-lg">📅</span>
+                  <span className="text-text-muted font-space text-[10px] uppercase tracking-wider font-semibold">Duration</span>
                 </div>
-                <div className="text-white font-space font-semibold">
+                <div className="text-text-primary font-space text-sm font-semibold">
                   {experience.duration}
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.5 }}
-                className="glass-card p-4"
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xl">💼</span>
-                  <span className="text-text-secondary font-space text-xs">Employment</span>
+              <div className="glass-card p-5 border border-divider rounded-2xl">
+                <div className="flex items-center gap-3 mb-1">
+                  <span className="text-lg">💼</span>
+                  <span className="text-text-muted font-space text-[10px] uppercase tracking-wider font-semibold">Employment</span>
                 </div>
-                <div className="text-white font-space font-semibold">
+                <div className="text-text-primary font-space text-sm font-semibold">
                   {experience.type}
                 </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.6 }}
-                className="glass-card p-4"
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="text-xl">🛠</span>
-                  <span className="text-text-secondary font-space text-xs">Tech Stack</span>
-                </div>
-                <div className="flex flex-wrap gap-1">
-                  {experience.technologies.map((tech, index) => (
-                    <span
-                      key={index}
-                      className="px-2 py-1 bg-accent-primary/10 text-accent-primary rounded text-xs font-space border border-accent-primary/20"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

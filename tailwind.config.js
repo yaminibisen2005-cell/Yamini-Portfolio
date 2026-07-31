@@ -8,42 +8,42 @@ export default {
     extend: {
       colors: {
         background: {
-          dark: '#050505',
-          card: '#0A0F0D',
-          lighter: '#101414',
+          dark: 'var(--color-bg)',
+          card: 'var(--color-card)',
+          lighter: 'var(--color-bg-lighter)',
         },
         accent: {
-          primary: '#00F5C3',
-          secondary: '#39FF88',
-          tertiary: '#00FFC6',
+          primary: 'var(--color-accent-primary)',
+          secondary: 'var(--color-accent-secondary)',
+          tertiary: 'var(--color-accent-secondary)',
         },
         text: {
-          primary: '#FFFFFF',
-          secondary: '#B5B5B5',
+          primary: 'var(--color-text-primary)',
+          secondary: 'var(--color-text-secondary)',
+          muted: 'var(--color-text-muted)',
         },
       },
+      borderColor: {
+        divider: 'var(--color-border)',
+      },
       fontFamily: {
-        space: ['Space Grotesk', 'sans-serif'],
-        orbitron: ['Orbitron', 'sans-serif'],
-        poppins: ['Poppins', 'sans-serif'],
+        space: ['Satoshi', 'Inter', 'sans-serif'], // Map layout font-space to Satoshi
+        orbitron: ['Cabinet Grotesk', 'Manrope', 'sans-serif'], // Map layout font-orbitron to Cabinet Grotesk
+        poppins: ['Satoshi', 'Inter', 'sans-serif'], // Map layout font-poppins to Satoshi
+        mono: ['JetBrains Mono', 'monospace'], // Map layout font-mono to JetBrains Mono
       },
       animation: {
-        'glow': 'glow 2s ease-in-out infinite alternate',
-        'float': 'float 3s ease-in-out infinite',
-        'matrix': 'matrix 20s linear infinite',
+        'glow': 'glow 3s ease-in-out infinite alternate',
+        'float': 'float 4s ease-in-out infinite',
       },
       keyframes: {
         glow: {
-          '0%': { boxShadow: '0 0 5px #00F5C3, 0 0 10px #00F5C3' },
-          '100%': { boxShadow: '0 0 20px #00F5C3, 0 0 30px #00F5C3' },
+          '0%': { boxShadow: '0 0 2px rgba(52, 211, 153, 0.05)' },
+          '100%': { boxShadow: '0 0 10px rgba(52, 211, 153, 0.10)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
-        matrix: {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(100%)' },
+          '50%': { transform: 'translateY(-10px)' },
         },
       },
     },
