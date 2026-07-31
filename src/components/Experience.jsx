@@ -1,205 +1,296 @@
-import { motion } from 'framer-motion';
-
-const sectionVariants = {
-  hidden: { opacity: 0, y: 35 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.7,
-      ease: [0.25, 1, 0.5, 1],
-      staggerChildren: 0.15
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 25 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.25, 1, 0.5, 1]
-    }
-  }
-};
+import { motion, useReducedMotion } from 'framer-motion';
+import { 
+  FaBuilding, 
+  FaUserTie, 
+  FaUserShield, 
+  FaProjectDiagram, 
+  FaCalendarAlt, 
+  FaGlobe, 
+  FaCheckCircle,
+  FaExternalLinkAlt,
+  FaGithub,
+  FaCode
+} from 'react-icons/fa';
 
 const Experience = () => {
-  const experience = {
-    title: 'Frontend Developer Intern',
-    company: 'Athenura Technologies',
-    duration: 'June 2026 – Present',
-    type: 'Internship',
-    location: 'Remote',
-    description: 'Currently working as a Frontend Developer Intern at Athenura Technologies, developing modern, responsive and user-friendly web applications using React.js, Tailwind CSS and JavaScript. Collaborating with the development team to build reusable UI components, integrate REST APIs, and improve overall user experience.',
-    responsibilities: [
-      'Responsive UI Development',
-      'REST API Integration',
-      'Component-Based Architecture',
-      'Performance Optimization',
-      'Team Collaboration',
-      'Git Version Control',
-    ],
-    technologies: ['React.js', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3', 'REST API', 'Git', 'GitHub'],
-  };
+  const shouldReduceMotion = useReducedMotion();
+
+  const keyContributions = [
+    'Led frontend development as Team Leader',
+    'Assigned and reviewed team tasks',
+    'Built responsive React components',
+    'Integrated REST APIs',
+    'Collaborated using Git & GitHub',
+    'Optimized UI performance',
+    'Improved reusable component architecture',
+    'Participated in client-oriented development',
+  ];
+
+  const projectsDelivered = [
+    {
+      title: 'Fashion Oasis',
+      role: 'Frontend Team Leader',
+      status: 'Completed',
+      description: 'Led the frontend team in developing a premium jewellery e-commerce website using React, Tailwind CSS, and Framer Motion.',
+      technologies: ['React', 'Tailwind CSS', 'Framer Motion', 'GitHub'],
+      demoUrl: 'https://fashion-oasis-orcin.vercel.app/',
+      githubUrl: 'https://github.com/yaminibisen/fashion-oasis',
+    },
+    {
+      title: 'BillNova Retail Billing Software',
+      role: 'Frontend Team Leader',
+      status: 'Completed',
+      description: 'Led frontend development of a modern retail billing dashboard with responsive UI, analytics, product management, and user-friendly interface.',
+      technologies: ['React', 'Tailwind CSS', 'Chart Library', 'REST API'],
+      demoUrl: 'https://github.com/yaminibisen/RetailBillingSoftware',
+      githubUrl: 'https://github.com/yaminibisen/RetailBillingSoftware',
+    },
+  ];
+
+  const companyDetails = [
+    { label: 'Company', value: 'Athenura Technologies', icon: FaBuilding },
+    { label: 'Role', value: 'Frontend Developer Intern', icon: FaUserTie },
+    { label: 'Leadership', value: 'Frontend Team Leader', icon: FaUserShield },
+    { label: 'Projects Completed', value: '2 Delivered', icon: FaProjectDiagram },
+    { label: 'Duration', value: 'June 2026 – Present', icon: FaCalendarAlt },
+    { label: 'Work Mode', value: 'Remote', icon: FaGlobe },
+  ];
 
   return (
-    <motion.section 
+    <section 
       id="experience" 
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-120px" }}
-      variants={sectionVariants}
-      className="section bg-background-dark py-28"
+      className="relative overflow-hidden bg-[#020617] animate-theme-transition pt-20 pb-28 px-6 max-w-[1440px] mx-auto text-left"
     >
-      {/* Section Header */}
-      <motion.div className="section-subtitle-container" variants={itemVariants}>
-        <span className="section-tagline">EXPERIENCE</span>
-        <p className="section-tagline-desc">Industry internships & work experience.</p>
-        <h2 className="section-title flex items-center gap-2 justify-center">
-          <span>💼</span> Professional Experience
-        </h2>
-        <div className="w-12 h-0.5 bg-gradient-to-r from-accent-primary to-accent-secondary mx-auto rounded-full mt-4" />
-      </motion.div>
-      
-      <div className="max-w-[1400px] mx-auto px-4">
-        <motion.div
-          variants={itemVariants}
-          className="glass-card p-8 md:p-12 relative overflow-hidden rounded-3xl border border-divider"
-          whileHover={{
-            y: -4,
-            borderColor: 'rgba(52, 211, 153, 0.125)',
-            boxShadow: '0 8px 30px rgba(0, 0, 0, 0.2)',
-          }}
+      {/* 1. Low-opacity grid pattern background */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
+
+      {/* 2. Soft teal ambient background glow */}
+      <div className="absolute top-1/4 left-10 w-[500px] h-[500px] rounded-full bg-[#14B8A6]/6 blur-[160px] pointer-events-none z-0" />
+      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] rounded-full bg-[#38E6B0]/5 blur-[160px] pointer-events-none z-0" />
+
+      {/* 3. Floating decorative SVG hexagons */}
+      <div className="absolute inset-0 pointer-events-none z-0 opacity-20">
+        <motion.div 
+          className="absolute top-[10%] right-[8%] w-16 h-16 text-[#38E6B0]"
+          animate={shouldReduceMotion ? {} : { y: [0, -14, 0], rotate: [0, 45, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         >
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6 pb-6 border-b border-divider">
-            <div className="flex items-center gap-4">
-              <div className="text-4xl">💼</div>
-              <div>
-                <h3 className="font-orbitron font-semibold text-2xl text-text-primary mb-1">
-                  {experience.title}
-                </h3>
-                <div className="text-accent-primary font-space text-lg font-semibold">
-                  {experience.company}
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="px-3.5 py-1.5 bg-accent-primary/5 text-accent-primary rounded-full text-xs font-space border border-divider flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-accent-primary rounded-full animate-pulse"></span>
-                Currently Working
-              </span>
-            </div>
-          </div>
-
-          <div className="text-text-secondary font-space text-xs mb-8 flex items-center gap-3 font-light">
-            <span>📍 {experience.location}</span>
-            <span>•</span>
-            <span>📅 {experience.duration}</span>
-            <span>•</span>
-            <span>💼 {experience.type}</span>
-          </div>
-
-          {/* Two Column Layout */}
-          <div className="grid md:grid-cols-[65%_35%] gap-8">
-            {/* Left Column */}
-            <div className="space-y-6">
-              {/* About */}
-              <div className="space-y-2">
-                <h4 className="font-orbitron font-semibold text-base text-text-primary uppercase tracking-wider">
-                  About the Internship
-                </h4>
-                <p className="text-text-secondary font-space text-sm leading-relaxed font-light">
-                  {experience.description}
-                </p>
-              </div>
-
-              {/* Responsibilities */}
-              <div className="space-y-3">
-                <h4 className="font-orbitron font-semibold text-base text-text-primary uppercase tracking-wider">
-                  Responsibilities
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {experience.responsibilities.map((responsibility, index) => (
-                    <div
-                      key={index}
-                      className="glass-card p-4 flex items-center gap-3 border border-divider rounded-2xl hover:border-accent-primary/10 transition-colors duration-300"
-                    >
-                      <span className="text-accent-primary text-xs">✔</span>
-                      <span className="text-text-secondary font-space text-xs font-light">
-                        {responsibility}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Technologies */}
-              <div className="space-y-3">
-                <h4 className="font-orbitron font-semibold text-base text-text-primary uppercase tracking-wider">
-                  Technologies Used
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {experience.technologies.map((tech, index) => (
-                    <span
-                      key={index}
-                      className="px-3 py-1 bg-background-dark border border-divider hover:border-accent-primary/20 text-text-secondary rounded-xl text-xs font-space font-light transition-colors duration-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column - Info Cards */}
-            <div className="space-y-4">
-              <div className="glass-card p-5 border border-divider rounded-2xl">
-                <div className="flex items-center gap-3 mb-1">
-                  <span className="text-lg">🏢</span>
-                  <span className="text-text-muted font-space text-[10px] uppercase tracking-wider font-semibold">Company</span>
-                </div>
-                <div className="text-text-primary font-space text-sm font-semibold">
-                  {experience.company}
-                </div>
-              </div>
-
-              <div className="glass-card p-5 border border-divider rounded-2xl">
-                <div className="flex items-center gap-3 mb-1">
-                  <span className="text-lg">📍</span>
-                  <span className="text-text-muted font-space text-[10px] uppercase tracking-wider font-semibold">Location</span>
-                </div>
-                <div className="text-text-primary font-space text-sm font-semibold">
-                  {experience.location}
-                </div>
-              </div>
-
-              <div className="glass-card p-5 border border-divider rounded-2xl">
-                <div className="flex items-center gap-3 mb-1">
-                  <span className="text-lg">📅</span>
-                  <span className="text-text-muted font-space text-[10px] uppercase tracking-wider font-semibold">Duration</span>
-                </div>
-                <div className="text-text-primary font-space text-sm font-semibold">
-                  {experience.duration}
-                </div>
-              </div>
-
-              <div className="glass-card p-5 border border-divider rounded-2xl">
-                <div className="flex items-center gap-3 mb-1">
-                  <span className="text-lg">💼</span>
-                  <span className="text-text-muted font-space text-[10px] uppercase tracking-wider font-semibold">Employment</span>
-                </div>
-                <div className="text-text-primary font-space text-sm font-semibold">
-                  {experience.type}
-                </div>
-              </div>
-            </div>
-          </div>
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
+            <polygon points="50,5 90,27.5 90,72.5 50,95 10,72.5 10,27.5" />
+          </svg>
         </motion.div>
       </div>
-    </motion.section>
+
+      <div className="max-w-6xl mx-auto relative z-10 space-y-12">
+        
+        {/* Section Header */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center space-y-3 max-w-4xl mx-auto"
+        >
+          <span className="px-3.5 py-1 bg-accent-primary/10 text-accent-primary border border-accent-primary/20 rounded-full text-[10px] font-space font-semibold uppercase tracking-widest inline-block">
+            INDUSTRY EXPERIENCE
+          </span>
+
+          <h2 className="font-orbitron font-extrabold text-4xl sm:text-5xl text-text-primary tracking-tight leading-none flex items-center justify-center gap-3">
+            <span>Professional</span>
+            <span className="bg-gradient-to-r from-white via-[#F1F5F9] to-[#38E6B0] bg-clip-text text-transparent">Experience</span>
+          </h2>
+
+          {/* Badges Row */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <span className="px-3.5 py-1 bg-[#38E6B0]/10 text-[#38E6B0] border border-[#38E6B0]/30 rounded-full font-space text-[10.5px] font-bold uppercase tracking-wider shadow-[0_0_10px_rgba(56,230,176,0.2)]">
+              Frontend Developer Intern @ Athenura Technologies
+            </span>
+            <span className="px-3.5 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded-full font-space text-[10.5px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_10px_rgba(245,158,11,0.2)]">
+              <FaUserShield size={11} />
+              <span>Team Leader</span>
+            </span>
+            <span className="px-3.5 py-1 bg-[#22C55E]/10 text-[#38E6B0] border border-[#22C55E]/30 rounded-full font-space text-[10.5px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse shadow-[0_0_8px_#22C55E]" />
+              <span>Currently Working</span>
+            </span>
+          </div>
+
+          <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-[#38E6B0] to-transparent mx-auto rounded-full mt-2" />
+        </motion.div>
+
+        {/* Main Experience Card (2 Columns) */}
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
+          className="relative p-6 sm:p-10 rounded-[28px] bg-gradient-to-br from-[#0F172A]/90 via-[#0A111F]/85 to-[#040810]/95 backdrop-blur-xl border border-white/10 hover:border-[#38E6B0]/50 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.1)] transition-colors duration-500 space-y-8"
+        >
+          {/* Top Reflection Glare */}
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#38E6B0]/50 to-transparent pointer-events-none" />
+
+          {/* Intro Description */}
+          <div className="space-y-2 border-b border-white/[0.08] pb-6">
+            <h3 className="font-orbitron font-extrabold text-2xl text-text-primary flex items-center gap-3">
+              <FaBuilding className="text-[#38E6B0]" size={20} />
+              <span>Athenura Technologies Internship</span>
+            </h3>
+            <p className="text-text-secondary font-space text-xs sm:text-sm font-light leading-relaxed pt-1">
+              Working as a Frontend Developer Intern at Athenura Technologies, contributing to production-ready React applications while leading frontend development for multiple real-world projects. Responsible for UI architecture, responsive design, Git collaboration, and team coordination.
+            </p>
+          </div>
+
+          {/* 2 Column Layout: Left Key Contributions & Right Company Summary */}
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            
+            {/* Left Column: Key Contributions */}
+            <div className="lg:col-span-7 space-y-4">
+              <h4 className="font-orbitron font-bold text-xs uppercase tracking-wider text-text-primary flex items-center gap-2">
+                <FaCheckCircle className="text-[#38E6B0]" size={13} />
+                <span>KEY CONTRIBUTIONS</span>
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {keyContributions.map((item, idx) => (
+                  <motion.div
+                    key={idx}
+                    whileHover={{ scale: 1.02, x: 3 }}
+                    className="p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-[#38E6B0]/50 flex items-center gap-2.5 transition-colors duration-300"
+                  >
+                    <span className="text-[#38E6B0] font-bold text-xs">✔</span>
+                    <span className="text-text-secondary font-space text-xs font-light leading-snug">
+                      {item}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Column: Company & Leadership Overview Cards */}
+            <div className="lg:col-span-5 space-y-2.5">
+              <h4 className="font-orbitron font-bold text-xs uppercase tracking-wider text-text-primary flex items-center gap-2 mb-3">
+                <FaUserShield className="text-[#38E6B0]" size={13} />
+                <span>Role Summary</span>
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {companyDetails.map((det, dIdx) => {
+                  const Icon = det.icon;
+                  return (
+                    <div 
+                      key={dIdx} 
+                      className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-[#38E6B0]/40 space-y-1 transition-colors duration-300"
+                    >
+                      <div className="flex items-center gap-2 text-text-muted font-space text-[10px] uppercase font-semibold tracking-wider">
+                        <Icon className="text-[#38E6B0]" size={11} />
+                        <span>{det.label}</span>
+                      </div>
+                      <div className="text-text-primary font-space text-xs font-bold truncate">
+                        {det.value}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+          </div>
+
+        </motion.div>
+
+        {/* Projects Delivered at Athenura */}
+        <div className="space-y-6 pt-4">
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+            <h3 className="font-orbitron font-extrabold text-2xl text-text-primary flex items-center gap-2.5">
+              <FaCode className="text-[#38E6B0]" size={20} />
+              <span>Projects Delivered at Athenura</span>
+            </h3>
+            <span className="px-3 py-1 bg-white/[0.04] border border-white/10 rounded-full font-space text-xs text-[#38E6B0] font-semibold">
+              2 Production Ready
+            </span>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {projectsDelivered.map((project, pIdx) => (
+              <motion.div
+                key={pIdx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, delay: pIdx * 0.15 }}
+                whileHover={{ 
+                  y: -8, 
+                  scale: 1.02,
+                  transition: { type: "spring", stiffness: 350, damping: 18 } 
+                }}
+                className="group relative p-6 rounded-2xl bg-gradient-to-br from-[#0F172A]/90 via-[#0A111F]/85 to-[#040810]/95 backdrop-blur-xl border border-white/10 hover:border-[#38E6B0] shadow-[0_15px_35px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.08)] hover:shadow-[0_20px_50px_rgba(56,230,176,0.25)] transition-all duration-300 flex flex-col justify-between space-y-4"
+              >
+                {/* Top Reflection Glare */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#38E6B0]/50 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="px-2.5 py-0.5 bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded-full font-space text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+                      <FaUserShield size={9} />
+                      <span>{project.role}</span>
+                    </span>
+                    <span className="px-2.5 py-0.5 bg-[#22C55E]/10 text-[#38E6B0] border border-[#22C55E]/30 rounded-full font-space text-[10px] font-bold uppercase tracking-wider">
+                      ✔ {project.status}
+                    </span>
+                  </div>
+
+                  <h4 className="font-orbitron font-extrabold text-xl text-text-primary group-hover:text-[#38E6B0] transition-colors duration-300">
+                    {project.title}
+                  </h4>
+
+                  <p className="text-text-secondary font-space text-xs font-light leading-relaxed pt-1">
+                    {project.description}
+                  </p>
+                </div>
+
+                {/* Tech Chips */}
+                <div className="space-y-3 pt-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.technologies.map((t, tIdx) => (
+                      <span 
+                        key={tIdx} 
+                        className="px-2.5 py-0.5 bg-white/[0.04] border border-white/10 rounded-full font-space text-[10px] text-text-secondary font-medium"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Buttons: View Project & GitHub */}
+                  <div className="grid grid-cols-2 gap-2.5 pt-1">
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/btn relative inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-gradient-to-r from-[#22C55E] via-[#38E6B0] to-[#22C55E] bg-[length:200%_auto] text-[#020617] font-space font-extrabold text-xs uppercase tracking-wider rounded-xl border border-[#38E6B0]/60 shadow-[0_5px_15px_rgba(56,230,176,0.3)] hover:shadow-[0_10px_25px_rgba(56,230,176,0.5)] transition-all duration-300 cursor-pointer overflow-hidden"
+                    >
+                      <FaExternalLinkAlt size={10} className="text-[#020617] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-300" />
+                      <span>View Project</span>
+                    </a>
+
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-white/[0.04] hover:bg-white/[0.08] text-text-primary border border-white/10 hover:border-[#38E6B0] font-space font-extrabold text-xs uppercase tracking-wider rounded-xl transition-colors duration-300 cursor-pointer"
+                    >
+                      <FaGithub size={12} className="text-[#38E6B0]" />
+                      <span>GitHub</span>
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </section>
   );
 };
 

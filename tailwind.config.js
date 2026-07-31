@@ -32,6 +32,7 @@ export default {
         poppins: ['Inter', 'sans-serif'], 
         mono: ['JetBrains Mono', 'monospace'], 
         accent: ['"Playfair Display"', 'serif'],
+        allura: ["'Allura'", "'Dancing Script'", "'Great Vibes'", "'Pacifico'", "'Brush Script MT'", 'cursive'],
       },
       animation: {
         'glow': 'glow 3s ease-in-out infinite alternate',

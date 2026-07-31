@@ -302,7 +302,7 @@ const Projects = () => {
                     zIndex: index,
                     pointerEvents: isActive ? "auto" : "none"
                   }}
-                  className="absolute inset-0 w-full h-full bg-[#0C1423]/85 backdrop-blur-[18px] border border-white/[0.08] rounded-[28px] overflow-hidden shadow-[0_24px_50px_-12px_rgba(0,0,0,0.5)] flex flex-col"
+                  className="group/card absolute inset-0 w-full h-full bg-[#0C1423]/85 backdrop-blur-[18px] border-[1.5px] border-[#34D399]/45 hover:border-[#38E6B0]/70 rounded-[28px] overflow-hidden shadow-[0_25px_80px_rgba(0,0,0,0.45),0_0_25px_rgba(16,185,129,0.15),inset_0_0_0_1px_rgba(255,255,255,0.06)] hover:shadow-[0_30px_90px_rgba(0,0,0,0.55),0_0_35px_rgba(16,185,129,0.25),inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-all duration-300 flex flex-col"
                 >
                   {/* Top: 55% Project Image Panel */}
                   <div className="w-full h-[55%] relative overflow-hidden group rounded-t-[28px]">
