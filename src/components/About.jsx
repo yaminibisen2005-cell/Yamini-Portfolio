@@ -1,112 +1,46 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { 
   FaJava, 
   FaReact, 
   FaGithub, 
+  FaLinkedin,
+  FaInstagram,
+  FaEnvelope,
   FaGitAlt, 
   FaServer 
 } from 'react-icons/fa';
 import { SiSpringboot, SiTailwindcss } from 'react-icons/si';
-
-// High-performance requestAnimationFrame counter
-const Counter = ({ target, suffix = "", duration = 1.5, trigger = false }) => {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!trigger) {
-      setCount(0);
-      return;
-    }
-    
-    let startTimestamp = null;
-    const step = (timestamp) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / (duration * 1000), 1);
-      const current = Math.floor(progress * target);
-      setCount(current);
-      if (progress < 1) {
-        window.requestAnimationFrame(step);
-      } else {
-        setCount(target);
-      }
-    };
-    window.requestAnimationFrame(step);
-  }, [target, duration, trigger]);
-
-  return <span>{count}{suffix}</span>;
-};
-
-// Skill badge wrapper with parent-hover coordinated icon rotation
-const SkillPill = ({ icon: Icon, text, customIdx, variants, color }) => {
-  const shouldReduceMotion = useReducedMotion();
-
-  const iconVariants = {
-    hover: { rotate: 15, transition: { duration: 0.3 } }
-  };
-
-  return (
-    <motion.span
-      custom={customIdx}
-      variants={variants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      whileHover="hover"
-      animate={shouldReduceMotion ? {} : {
-        y: [0, -4, 0]
-      }}
-      transition={{
-        y: {
-          duration: 5,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: customIdx * 0.15
-        }
-      }}
-      className="px-3.5 py-1.5 bg-accent-primary/5 text-accent-primary border border-divider rounded-full text-[11px] font-space font-semibold uppercase tracking-wider flex items-center gap-1.5 hover:bg-accent-primary/10 transition-all duration-300 cursor-default"
-      style={{
-        transformStyle: "preserve-3d"
-      }}
-    >
-      <motion.div variants={iconVariants} className="flex items-center justify-center">
-        <Icon size={12} style={{ color }} />
-      </motion.div>
-      <span>{text}</span>
-    </motion.span>
-  );
-};
+import profileImage from '../profile/Yamini.jpg - Copy.jpeg';
 
 const About = () => {
   const shouldReduceMotion = useReducedMotion();
-  const [inView, setInView] = useState(false);
+  const cardRef = useRef(null);
 
-  const containerRef = useRef(null);
+  // Mouse parallax tilt state for profile card
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
-  const handleMouseMove = (e) => {
+  const handleCardMouseMove = (e) => {
     if (shouldReduceMotion) return;
-    const rect = containerRef.current.getBoundingClientRect();
+    const rect = cardRef.current.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
-    const mouseX = e.clientX - rect.left - width / 2;
-    const mouseY = e.clientY - rect.top - height / 2;
-    // Map to maximum 2 degrees rotation
-    const rX = -(mouseY / (height / 2)) * 2;
-    const rY = (mouseX / (width / 2)) * 2;
+    const mouseXVal = e.clientX - rect.left - width / 2;
+    const mouseYVal = e.clientY - rect.top - height / 2;
+    const rX = -(mouseYVal / (height / 2)) * 5;
+    const rY = (mouseXVal / (width / 2)) * 5;
     setTilt({ x: rY, y: rX });
   };
 
-  const handleMouseLeave = () => {
+  const handleCardMouseLeave = () => {
     setTilt({ x: 0, y: 0 });
   };
 
   const timelineItems = [
-    { title: 'Student', desc: 'Computer Science Engineering Student (Nagpur University)' },
-    { title: 'Java Full Stack', desc: 'Proficient in Java Core, OOP design patterns, and Spring pipelines' },
-    { title: 'Frontend Developer', desc: 'Internship at Athenura Technologies creating highly interactive UIs' },
-    { title: 'Hackathon Winner', desc: '1st Prize at IT Vedant Hackathon & 2nd Runner-Up at Athenura' },
-    { title: 'Future Software Engineer', desc: 'Building next-generation, high-performance web systems' }
+    { year: '2023 – Present', title: 'Bachelor of CSE Student', desc: 'Computer Science Engineering Student at TGPCET, Nagpur (CGPA 9.68).' },
+    { year: '2023 – 2024', title: 'Java Full Stack Developer', desc: 'Proficient in Java Core, OOP design patterns, Spring Boot APIs, and React architectures.' },
+    { year: '2024', title: 'Frontend Developer Intern', desc: 'Completed frontend engineering internship at Athenura Technologies building responsive UIs.' },
+    { year: '2024', title: 'Hackathon Winner', desc: '1st Prize Winner at IT Vedant National Hackathon & 2nd Runner-Up at Athenura Technologies.' }
   ];
 
   const skills = [
@@ -120,326 +54,251 @@ const About = () => {
     { name: 'Tailwind', icon: SiTailwindcss, color: '#38BDF8' }
   ];
 
-  const stats = [
-    { target: 8, suffix: '+', label: 'Projects' },
-    { target: 3, suffix: '+', label: 'Certificates' },
-    { target: 2, suffix: '', label: 'Hackathon Awards' },
-    { target: 100, suffix: '%', label: 'Passion' }
+  const socialLinks = [
+    { icon: FaGithub, href: "https://github.com/yaminibisen", label: "GitHub" },
+    { icon: FaLinkedin, href: "https://linkedin.com/in/yaminibisen", label: "LinkedIn" },
+    { icon: FaInstagram, href: "https://www.instagram.com/itz_yami_2005/", label: "Instagram" },
+    { icon: FaEnvelope, href: "mailto:yaminibisen2005@gmail.com", label: "Email" }
   ];
 
-  // Section Entrance Variants
-  const sectionVariants = {
-    hidden: { opacity: 0.8 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12
-      }
-    }
-  };
-
-  // Heading Animation
-  const headerVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
-    }
-  };
-
-  // Ultra-Premium 3D Zoom Out Entrance Variants
-  const aboutCardVariants = {
-    hidden: {
-      scale: 1.35,
-      rotateX: 12,
-      rotateY: 3,
-      z: 500,
-      y: 120,
-      opacity: 0,
-      filter: "blur(18px)",
-      boxShadow: "0 30px 100px rgba(52, 211, 153, 0.22), 0 0 40px rgba(52, 211, 153, 0.12)"
-    },
-    visible: {
-      scale: 1,
-      rotateX: 0,
-      rotateY: 0,
-      z: 0,
-      y: 0,
-      opacity: 1,
-      filter: "blur(0px)",
-      boxShadow: "0 15px 40px rgba(0, 0, 0, 0.25), 0 0 4px rgba(52, 211, 153, 0.03)",
-      transition: {
-        duration: 1.0,
-        ease: [0.22, 1, 0.36, 1] // Apple/Linear/Awwwards ease
-      }
-    }
-  };
-
-  // Timeline list item stagger
-  const timelineItemVariants = {
-    hidden: { opacity: 0, x: -15 },
-    visible: (idx) => ({
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.5, delay: 0.3 + idx * 0.12, ease: [0.22, 1, 0.36, 1] }
-    })
-  };
-
-  // Skill pills entrance & hover states
-  const pillVariants = {
-    hidden: { opacity: 0, scale: 0.85, y: 10 },
-    visible: (i) => ({
-      opacity: 1,
-      scale: 1,
-      y: 0,
-      transition: {
-        type: "spring",
-        stiffness: 260,
-        damping: 16,
-        delay: 0.4 + i * 0.06
-      }
-    }),
-    hover: {
-      scale: 1.05,
-      borderColor: 'var(--color-accent-primary)',
-      boxShadow: '0 4px 15px rgba(52, 211, 153, 0.15)',
-      transition: { duration: 0.3 }
-    }
-  };
-
   return (
-    <motion.section 
+    <section 
       id="about" 
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: false, amount: 0.25 }}
-      onViewportEnter={() => setInView(true)}
-      onViewportLeave={() => setInView(false)}
-      variants={sectionVariants}
-      className="relative overflow-hidden bg-background-dark animate-theme-transition pt-20 pb-28 px-6 max-w-[1400px] mx-auto text-center"
-      style={{
-        perspective: "1800px",
-        transformStyle: "preserve-3d"
-      }}
+      className="relative bg-[#020617] animate-theme-transition pt-20 pb-28 px-6 max-w-[1440px] mx-auto text-left"
     >
-      {/* Background ambient light gradients */}
-      <div className="absolute top-1/3 left-10 w-96 h-96 rounded-full bg-[#34D399]/4 blur-[130px] pointer-events-none animate-pulse" style={{ animationDuration: '8s' }} />
-      <div className="absolute bottom-1/4 right-10 w-[400px] h-[400px] rounded-full bg-[#6EE7B7]/3 blur-[140px] pointer-events-none animate-pulse" style={{ animationDuration: '10s' }} />
+      {/* 1. Low-opacity grid pattern background */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
 
-      {/* Floating blurred ambient orbs */}
-      <motion.div 
-        className="absolute top-10 right-20 w-4 h-4 rounded-full bg-[#34D399]/15 blur-[2px] pointer-events-none"
-        animate={shouldReduceMotion ? {} : { y: [0, -15, 0], x: [0, 10, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div 
-        className="absolute bottom-10 left-20 w-3 h-3 rounded-full bg-[#6EE7B7]/10 blur-[1.5px] pointer-events-none"
-        animate={shouldReduceMotion ? {} : { y: [0, 12, 0], x: [0, -8, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-      />
+      {/* 2. Soft teal ambient background glow */}
+      <div className="absolute top-1/4 left-10 w-[450px] h-[450px] rounded-full bg-[#14B8A6]/6 blur-[150px] pointer-events-none z-0" />
+      <div className="absolute bottom-1/4 right-10 w-[450px] h-[450px] rounded-full bg-[#38E6B0]/5 blur-[160px] pointer-events-none z-0" />
 
-      {/* Noise overlay texture */}
-      <div className="absolute inset-0 pointer-events-none z-0" style={{
-        opacity: 0.02,
-        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`
-      }} />
+      {/* 3. Floating decorative SVG hexagons */}
+      <div className="absolute inset-0 pointer-events-none z-0 opacity-20">
+        <motion.div 
+          className="absolute top-[15%] right-[8%] w-14 h-14 text-[#38E6B0]"
+          animate={shouldReduceMotion ? {} : { y: [0, -12, 0], rotate: [0, 45, 0] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
+            <polygon points="50,5 90,27.5 90,72.5 50,95 10,72.5 10,27.5" />
+          </svg>
+        </motion.div>
+        <motion.div 
+          className="absolute bottom-[10%] left-[5%] w-20 h-20 text-[#38E6B0]"
+          animate={shouldReduceMotion ? {} : { y: [0, 15, 0], rotate: [0, -30, 0] }}
+          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        >
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <polygon points="50,5 90,27.5 90,72.5 50,95 10,72.5 10,27.5" />
+          </svg>
+        </motion.div>
+      </div>
 
-      <div className="relative z-10 space-y-6">
-        {/* Compact Premium Heading */}
-        <motion.div className="section-subtitle-container relative inline-block w-full" variants={headerVariants}>
-          <span className="px-3.5 py-1 bg-accent-primary/10 text-accent-primary border border-accent-primary/20 rounded-full text-[10px] font-space font-semibold uppercase tracking-widest inline-block mb-3">
+      <div className="max-w-6xl mx-auto relative z-10 space-y-12">
+        
+        {/* Section Heading at TOP CENTER */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center space-y-2"
+        >
+          <span className="px-3.5 py-1 bg-accent-primary/10 text-accent-primary border border-accent-primary/20 rounded-full text-[10px] font-space font-semibold uppercase tracking-widest inline-block">
             GET TO KNOW ME
           </span>
-          <h2 className="font-orbitron font-extrabold text-4xl sm:text-5xl text-text-primary tracking-tight leading-none mb-2 relative z-10 flex items-center justify-center gap-2">
+          <h2 className="font-orbitron font-extrabold text-4xl sm:text-5xl text-text-primary tracking-tight leading-none flex items-center justify-center gap-3">
             <span>About</span>
-            <span className="bg-gradient-to-r from-accent-primary to-accent-secondary bg-clip-text text-transparent">Me</span>
+            <span className="bg-gradient-to-r from-[#38E6B0] to-[#22C55E] bg-clip-text text-transparent">Me</span>
           </h2>
-          
-          {/* Thin animated emerald underline */}
-          <motion.div 
-            className="h-[1px] bg-gradient-to-r from-transparent via-accent-primary to-transparent mx-auto mt-2"
-            initial={{ width: 0 }}
-            whileInView={{ width: 90 }}
-            viewport={{ once: false }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          />
-
-          {/* Subtle glowing particles around the heading */}
-          <div className="absolute inset-0 pointer-events-none z-0">
-            <div className="absolute top-0 left-[35%] w-1.5 h-1.5 rounded-full bg-accent-primary/30 blur-[0.5px] animate-pulse" />
-            <div className="absolute bottom-2 right-[35%] w-1.5 h-1.5 rounded-full bg-accent-secondary/20 blur-[0.5px] animate-pulse" />
-          </div>
+          <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-[#38E6B0] to-transparent mx-auto rounded-full mt-2" />
         </motion.div>
 
-        {/* Unified Premium Glassmorphism Container (90% width / max-w-6xl) with dynamic 2-deg tilt */}
-        <motion.div 
-          ref={containerRef}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          variants={aboutCardVariants}
-          animate={shouldReduceMotion ? "visible" : {
-            rotateX: tilt.y,
-            rotateY: tilt.x,
-            boxShadow: inView 
-              ? [
-                  "0 15px 40px rgba(0, 0, 0, 0.25), 0 0 4px rgba(52, 211, 153, 0.03)",
-                  "0 15px 40px rgba(0, 0, 0, 0.25), 0 0 16px rgba(52, 211, 153, 0.09)",
-                  "0 15px 40px rgba(0, 0, 0, 0.25), 0 0 4px rgba(52, 211, 153, 0.03)"
-                ]
-              : "0 15px 40px rgba(0, 0, 0, 0.25), 0 0 4px rgba(52, 211, 153, 0.03)"
-          }}
-          style={{ 
-            borderRadius: '28px',
-            transformStyle: "preserve-3d"
-          }}
-          transition={shouldReduceMotion ? {} : {
-            boxShadow: {
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut"
-            },
-            rotateX: { type: 'spring', stiffness: 200, damping: 15, mass: 0.1 },
-            rotateY: { type: 'spring', stiffness: 200, damping: 15, mass: 0.1 }
-          }}
-          className="max-w-6xl w-[90%] mx-auto border border-divider hover:border-accent-primary/20 bg-background-card/25 backdrop-blur-xl p-8 md:p-12 shadow-2xl relative overflow-hidden flex flex-col gap-10 transition-colors duration-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
-        >
-          {/* Two-Column Responsive Layout */}
-          <div className="grid lg:grid-cols-[57%_38%] gap-8 lg:gap-12 items-start text-left" style={{ transformStyle: "preserve-3d" }}>
-            
-            {/* LEFT Column (60% equivalent) */}
-            <div className="space-y-8" style={{ transform: "translateZ(15px)", transformStyle: "preserve-3d" }}>
-              <div className="space-y-4">
-                <h3 className="font-orbitron font-bold text-lg text-text-primary uppercase tracking-wide">
-                  My Journey
-                </h3>
-                <p className="text-text-secondary font-space text-sm leading-relaxed font-normal">
-                  I am a software developer specialized in designing high-performance backend pipelines and responsive frontends. Leveraging Java, Spring Boot, and React, I focus on building scalable, resource-efficient web applications with clean architecture.
-                </p>
-              </div>
+        {/* Two-Column Layout */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          
+          {/* LEFT COLUMN: Personal Profile Card Only */}
+          <motion.div 
+            initial={{ opacity: 0, x: -60, scale: 0.95 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
+            className="lg:col-span-5 relative flex flex-col items-center"
+          >
+            {/* Ambient teal glow behind card */}
+            <div className="absolute -inset-6 rounded-[36px] bg-[radial-gradient(circle,rgba(56,230,176,0.15)_0%,transparent_70%)] pointer-events-none blur-2xl z-0" />
 
-              {/* Animated Vertical Timeline */}
-              <div className="relative pl-6 border-l border-divider/60 space-y-6">
-                {/* Animated line drawing from top to bottom */}
-                <motion.div 
-                  className="absolute left-0 top-0 w-[1px] bg-gradient-to-b from-accent-primary to-accent-secondary origin-top"
-                  initial={{ scaleY: 0 }}
-                  whileInView={{ scaleY: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.1, ease: "easeInOut", delay: 0.2 }}
-                  style={{ height: '100%' }}
+            {/* Profile Card Container with Floating Loop & Mouse Parallax */}
+            <motion.div 
+              ref={cardRef}
+              onMouseMove={handleCardMouseMove}
+              onMouseLeave={handleCardMouseLeave}
+              animate={shouldReduceMotion ? {} : {
+                rotateX: tilt.y,
+                rotateY: tilt.x,
+                y: [0, -6, 0]
+              }}
+              transition={{
+                y: { duration: 5.5, repeat: Infinity, ease: "easeInOut" },
+                rotateX: { type: "spring", stiffness: 200, damping: 15 },
+                rotateY: { type: "spring", stiffness: 200, damping: 15 }
+              }}
+              className="relative w-full rounded-[28px] p-5 border border-white/10 hover:border-[#38E6B0]/40 bg-gradient-to-b from-[#0C1527]/90 via-[#070D18]/90 to-[#040810]/95 backdrop-blur-xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] flex flex-col items-center text-center space-y-3.5 transition-colors duration-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] z-10 group"
+              style={{ transformStyle: "preserve-3d", perspective: 1000 }}
+            >
+              {/* Floating hexagon icon overlay */}
+              <motion.div
+                className="absolute top-3.5 right-3.5 w-5 h-5 text-[#38E6B0]/30 pointer-events-none"
+                animate={shouldReduceMotion ? {} : { y: [0, -4, 0], rotate: [0, 20, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <polygon points="50,5 90,27.5 90,72.5 50,95 10,72.5 10,27.5" />
+                </svg>
+              </motion.div>
+
+              {/* Photo Frame */}
+              <div className="relative w-full aspect-[16/11] rounded-[18px] overflow-hidden border border-white/10 shadow-lg bg-black/30">
+                <img
+                  src={profileImage}
+                  alt="Yamini Bisen"
+                  className="w-full h-full object-cover object-[center_30%] scale-135 transition-transform duration-700 ease-out group-hover:scale-140"
                 />
-
-                {timelineItems.map((item, idx) => (
-                  <div key={idx} className="relative pl-6">
-                    {/* Glowing, Pulsing Node dot */}
-                    <div className="absolute left-0 top-2 -translate-x-1/2 z-10 flex items-center justify-center">
-                      <motion.div 
-                        className="w-2.5 h-2.5 rounded-full bg-background-dark border-2 border-accent-primary"
-                        initial={{ scale: 0 }}
-                        whileInView={{ scale: 1 }}
-                        viewport={{ once: true }}
-                        animate={shouldReduceMotion ? {} : {
-                          boxShadow: [
-                            '0 0 0 0px rgba(52,211,153,0.4)', 
-                            '0 0 0 8px rgba(52,211,153,0)', 
-                            '0 0 0 0px rgba(52,211,153,0)'
-                          ]
-                        }}
-                        transition={shouldReduceMotion ? {
-                          type: "spring", stiffness: 300, damping: 15, delay: 0.3 + idx * 0.12
-                        } : {
-                          boxShadow: {
-                            repeat: Infinity,
-                            duration: 2.5,
-                            ease: "easeInOut",
-                            delay: idx * 0.4
-                          },
-                          scale: {
-                            type: "spring", stiffness: 300, damping: 15, delay: 0.3 + idx * 0.12
-                          }
-                        }}
-                      />
-                    </div>
-                    
-                    {/* Timeline Text info with Shift & Glow Hover */}
-                    <motion.div
-                      custom={idx}
-                      variants={timelineItemVariants}
-                      whileHover={shouldReduceMotion ? {} : {
-                        x: 6,
-                        transition: { type: "spring", stiffness: 300, damping: 20 }
-                      }}
-                      className="cursor-pointer"
-                    >
-                      <motion.h4 
-                        className="font-space text-xs font-bold text-text-primary uppercase tracking-wide transition-colors duration-300"
-                        whileHover={shouldReduceMotion ? {} : {
-                          color: 'var(--color-accent-primary)',
-                          textShadow: '0 0 8px rgba(52, 211, 153, 0.3)'
-                        }}
-                      >
-                        {item.title}
-                      </motion.h4>
-                      <p className="text-text-muted font-space text-[11px] font-normal mt-0.5">
-                        {item.desc}
-                      </p>
-                    </motion.div>
-                  </div>
-                ))}
               </div>
-            </div>
 
-            {/* RIGHT Column (40% equivalent) */}
-            <div className="space-y-8 flex flex-col justify-between h-full" style={{ transform: "translateZ(15px)" }}>
-              {/* Skill Pills Section */}
-              <div className="space-y-4">
-                <h3 className="font-orbitron font-bold text-lg text-text-primary uppercase tracking-wide">
-                  Core Skills
+              {/* Profile Information Block */}
+              <div className="space-y-1 w-full pt-1">
+                <h3 className="font-orbitron font-extrabold text-xl text-text-primary tracking-wide">
+                  Yamini Bisen
                 </h3>
-                <div className="flex flex-wrap gap-2">
-                  {skills.map((skill, idx) => (
-                    <SkillPill 
-                      key={skill.name}
-                      icon={skill.icon}
-                      text={skill.name}
-                      customIdx={idx}
-                      variants={pillVariants}
-                      color={skill.color}
-                    />
-                  ))}
+                <p className="font-space text-xs text-[#38E6B0] font-bold tracking-widest uppercase">
+                  Java Full Stack Developer
+                </p>
+                <p className="font-space text-[11px] text-text-secondary pt-0.5">
+                  4th Year Computer Science Engineering Student
+                </p>
+                <p className="font-space text-[11px] text-text-muted">
+                  TGPCET, Nagpur
+                </p>
+                <p className="font-space text-[11px] text-text-secondary pt-0.5">
+                  Frontend Developer Intern @ <span className="text-[#38E6B0] font-semibold">Athenura Technologies</span>
+                </p>
+
+                {/* Status Badge */}
+                <div className="pt-2">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full text-[#38E6B0] font-space text-[11px] font-bold uppercase tracking-wider shadow-[0_0_10px_rgba(34,197,94,0.15)]">
+                    <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse shadow-[0_0_6px_#22C55E]" />
+                    <span>Open to Work</span>
+                  </span>
                 </div>
               </div>
 
-              {/* Animated Stats Section - Spanning grid with hover effects */}
-              <div className="grid grid-cols-2 gap-4 pt-8 border-t border-divider/60">
-                {stats.map((stat, index) => (
+              {/* Social Media Row */}
+              <div className="flex gap-3 justify-center pt-2.5 w-full border-t border-white/[0.06]">
+                {socialLinks.map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <motion.a
+                      key={idx}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ 
+                        y: -6, 
+                        scale: 1.15, 
+                        rotate: 5,
+                        transition: { type: "spring", stiffness: 350, damping: 15 } 
+                      }}
+                      whileTap={{ scale: 0.92 }}
+                      className="w-9 h-9 rounded-full bg-white/[0.03] border border-white/[0.08] hover:border-[#38E6B0] hover:text-[#38E6B0] flex items-center justify-center text-text-secondary transition-colors duration-300 hover:shadow-[0_0_15px_rgba(56,230,176,0.5)]"
+                      title={item.label}
+                    >
+                      <Icon size={16} />
+                    </motion.a>
+                  );
+                })}
+              </div>
+
+            </motion.div>
+          </motion.div>
+
+          {/* RIGHT COLUMN: Child Entrance Animation */}
+          <motion.div 
+            initial={{ opacity: 0, x: 60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
+            className="lg:col-span-7 space-y-6"
+          >
+            {/* 1. Introduction Paragraph */}
+            <p className="text-text-secondary font-space text-sm sm:text-base leading-relaxed font-light">
+              Building scalable and responsive full-stack applications using Java, Spring Boot, React, MySQL, and modern web technologies. Specialized in designing high-performance backend pipelines, clean microservices, and interactive user interfaces.
+            </p>
+
+            {/* 2. Core Skills */}
+            <div className="space-y-3">
+              <h3 className="font-orbitron font-bold text-base text-text-primary uppercase tracking-wide flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#38E6B0]" />
+                <span>Core Skills</span>
+              </h3>
+              <div className="flex flex-wrap gap-2.5">
+                {skills.map((skill, idx) => {
+                  const Icon = skill.icon;
+                  return (
+                    <motion.div
+                      key={idx}
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      className="px-3.5 py-1.5 bg-white/[0.03] border border-white/[0.08] hover:border-[#38E6B0]/40 hover:bg-[#38E6B0]/10 rounded-full text-xs font-space font-medium text-text-secondary hover:text-text-primary flex items-center gap-2 transition-all duration-300 cursor-default shadow-sm"
+                    >
+                      <Icon size={13} style={{ color: skill.color }} />
+                      <span>{skill.name}</span>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 3. Professional Timeline */}
+            <div className="space-y-3 pt-1">
+              <h3 className="font-orbitron font-bold text-base text-text-primary uppercase tracking-wide flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#38E6B0]" />
+                <span>Professional Timeline</span>
+              </h3>
+              
+              <div className="relative pl-6 border-l-2 border-white/10 space-y-4 pt-1">
+                {timelineItems.map((item, idx) => (
                   <motion.div 
-                    key={index} 
-                    whileHover={shouldReduceMotion ? {} : {
-                      y: -4,
-                      borderColor: 'var(--color-accent-primary)',
-                      boxShadow: '0 8px 24px rgba(52, 211, 153, 0.08)'
-                    }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="p-4 bg-background-dark/30 border border-divider rounded-2xl flex flex-col justify-between transition-colors duration-300 cursor-pointer"
+                    key={idx} 
+                    whileHover={{ x: 6 }}
+                    className="relative pl-5 group cursor-pointer"
                   >
-                    <span className="text-[10px] font-space text-text-muted uppercase tracking-wider font-semibold">
-                      {stat.label}
-                    </span>
-                    <div className="font-mono text-2xl font-extrabold text-accent-primary mt-1">
-                      <Counter target={stat.target} suffix={stat.suffix} trigger={inView} />
+                    {/* Glowing timeline dot */}
+                    <div className="absolute left-0 top-1.5 -translate-x-1/2 z-10 flex items-center justify-center">
+                      <div className="w-3 h-3 rounded-full bg-[#0A111F] border-2 border-[#38E6B0] group-hover:bg-[#38E6B0] shadow-[0_0_10px_rgba(56,230,176,0.6)] transition-colors duration-300" />
+                    </div>
+
+                    <div className="space-y-0.5">
+                      <span className="text-[10px] font-mono text-[#38E6B0] font-bold uppercase tracking-wider">
+                        {item.year}
+                      </span>
+                      <h4 className="font-space text-xs sm:text-sm font-bold text-text-primary uppercase tracking-wide group-hover:text-[#38E6B0] transition-colors duration-300">
+                        {item.title}
+                      </h4>
+                      <p className="text-text-secondary font-space text-xs font-light leading-relaxed">
+                        {item.desc}
+                      </p>
                     </div>
                   </motion.div>
                 ))}
               </div>
             </div>
 
-          </div>
+          </motion.div>
 
-        </motion.div>
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 };
 

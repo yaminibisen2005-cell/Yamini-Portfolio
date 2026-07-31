@@ -7,7 +7,7 @@
 
 :root {
   /* Default Dark Theme variables */
-  --color-bg: #0B1220;
+  --color-bg: rgba(11, 18, 32, 0.50);
   --color-card: #111827;
   --color-bg-lighter: #1F2937;
   --color-accent-primary: #34D399;
@@ -20,7 +20,7 @@
 
 /* Light Theme Variables & Class */
 html.light, :root.light, .light {
-  --color-bg: #F8FAFC;
+  --color-bg: rgba(248, 250, 252, 0.50);
   --color-card: #FFFFFF;
   --color-bg-lighter: #F1F5F9;
   --color-accent-primary: #34D399;
@@ -43,6 +43,11 @@ html {
 
 body {
   background-color: var(--color-bg);
+  background-image: url('./assets/hero/hero-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--color-text-primary);
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;

@@ -96,7 +96,7 @@ const Navbar = () => {
       </a>
 
       {/* Middle Column: Lightweight Menu items */}
-      <div className="hidden lg:flex items-center h-full space-x-2">
+      <div className="hidden lg:flex items-center h-full space-x-3 font-space">
         {menuItems.map((item) => {
           const isActive = activeSection === item.id;
           return (
@@ -104,14 +104,14 @@ const Navbar = () => {
               key={item.name}
               href={item.href}
               onClick={(e) => handleScrollToSection(e, item.id)}
-              className={`relative px-4 h-9 rounded-lg flex items-center justify-center font-space text-[14px] uppercase tracking-wider transition-all duration-300 ${
+              className={`relative px-4 h-9 rounded-lg flex items-center justify-center font-space text-[12px] font-bold uppercase tracking-[0.15em] transition-all duration-300 ${
                 isActive 
-                  ? isLight ? 'font-semibold text-[#0F172A]' : 'font-semibold text-text-primary'
+                  ? isLight ? 'text-[#0F172A]' : 'text-text-primary'
                   : isLight 
-                    ? 'font-medium text-slate-500 hover:text-[#0F172A] hover:bg-[#34D399]/8' 
-                    : 'font-medium text-text-secondary/70 hover:text-text-primary hover:bg-accent-primary/5'
+                    ? 'text-slate-500 hover:text-[#0F172A] hover:bg-[#34D399]/8' 
+                    : 'text-text-secondary/70 hover:text-[#38E6B0] hover:bg-accent-primary/5'
               }`}
-              whileHover={{ scale: 1.02 }}
+              whileHover={{ scale: 1.05, y: -1 }}
               transition={{ type: 'spring', stiffness: 450, damping: 20 }}
             >
               <span className="relative z-10">
@@ -124,14 +124,12 @@ const Navbar = () => {
                   className={`absolute inset-0 rounded-lg ${
                     isLight
                       ? 'bg-gradient-to-r from-[#34D399]/15 to-[#6EE7B7]/15 border border-[#34D399]/25 shadow-[0_2px_10px_rgba(15,23,42,0.04)]'
-                      : 'bg-accent-primary/10 border border-accent-primary/20'
+                      : 'bg-accent-primary/10 border border-[#38E6B0]/30 shadow-[0_0_15px_rgba(56,230,176,0.15)]'
                   }`}
                   transition={{ type: 'spring', stiffness: 350, damping: 25 }}
                 >
-                  {/* Bottom line indicator only in dark mode */}
-                  {!isLight && (
-                    <span className="absolute bottom-0 left-2.5 right-2.5 h-[2px] bg-accent-primary rounded-full" />
-                  )}
+                  {/* Bottom line glow indicator */}
+                  <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#38E6B0] rounded-full shadow-[0_0_10px_#38E6B0]" />
                 </motion.span>
               )}
             </motion.a>
