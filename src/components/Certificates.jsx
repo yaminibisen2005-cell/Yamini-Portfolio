@@ -208,7 +208,7 @@ const Certificates = () => {
             onClose={() => setIsModalOpen(false)}
             certificates={certificates}
             currentIndex={currentCertIndex}
-            setCurrentIndex={setCurrentIndex}
+            setCurrentIndex={setCurrentCertIndex}
           />
         )}
       </AnimatePresence>
