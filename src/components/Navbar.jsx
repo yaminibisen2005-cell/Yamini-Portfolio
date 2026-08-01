@@ -1,16 +1,14 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaPaperPlane, FaSun, FaMoon } from 'react-icons/fa';
-import { useTheme } from '../hooks/useTheme';
+import { FaPaperPlane } from 'react-icons/fa';
 import logoImage from '../logo/logo.png';
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    const sections = ['home', 'about', 'education', 'skills',  'achievements', 'certificates', 'contact', 'footer'];
+    const sections = ['home', 'about', 'education', 'skills', 'achievements', 'certificates', 'contact', 'footer'];
     
     const observerOptions = {
       root: null,
@@ -48,7 +46,6 @@ const Navbar = () => {
     { name: 'About', href: '#about', id: 'about' },
     { name: 'Education', href: '#education', id: 'education' },
     { name: 'Skills', href: '#skills', id: 'skills' },
-    // { name: 'Projects', href: '#projects', id: 'projects' },
     { name: 'Certifications', href: '#certificates', id: 'certificates' },
     { name: 'Achievements', href: '#achievements', id: 'achievements' },
     { name: 'Contact', href: '#contact', id: 'contact' },
@@ -68,18 +65,12 @@ const Navbar = () => {
     }
   };
 
-  const isLight = theme === 'light';
-
   return (
     <motion.header
       initial={{ y: -64 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.4 }}
-      className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 h-16 transition-all duration-300 ${
-        isLight
-          ? 'bg-[rgba(255,255,255,0.75)] backdrop-blur-md border-b border-[rgba(148,163,184,0.18)] shadow-[0_4px_20px_-2px_rgba(15,23,42,0.08)]'
-          : 'bg-background-dark/45 backdrop-blur-md border-b border-divider/30 shadow-sm'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 h-16 transition-all duration-300 bg-background-dark/45 backdrop-blur-md border-b border-divider/30 shadow-sm"
     >
       {/* Left Column: Clean Logo */}
       <a
@@ -106,10 +97,8 @@ const Navbar = () => {
               onClick={(e) => handleScrollToSection(e, item.id)}
               className={`relative px-4 h-9 rounded-lg flex items-center justify-center font-space text-[12px] font-bold uppercase tracking-[0.15em] transition-all duration-300 ${
                 isActive 
-                  ? isLight ? 'text-[#0F172A]' : 'text-text-primary'
-                  : isLight 
-                    ? 'text-slate-500 hover:text-[#0F172A] hover:bg-[#34D399]/8' 
-                    : 'text-text-secondary/70 hover:text-[#38E6B0] hover:bg-accent-primary/5'
+                  ? 'text-text-primary'
+                  : 'text-text-secondary/70 hover:text-[#38E6B0] hover:bg-accent-primary/5'
               }`}
               whileHover={{ scale: 1.05, y: -1 }}
               transition={{ type: 'spring', stiffness: 450, damping: 20 }}
@@ -121,11 +110,7 @@ const Navbar = () => {
               {isActive && (
                 <motion.span
                   layoutId="activeNavIndicator"
-                  className={`absolute inset-0 rounded-lg ${
-                    isLight
-                      ? 'bg-gradient-to-r from-[#34D399]/15 to-[#6EE7B7]/15 border border-[#34D399]/25 shadow-[0_2px_10px_rgba(15,23,42,0.04)]'
-                      : 'bg-accent-primary/10 border border-[#38E6B0]/30 shadow-[0_0_15px_rgba(56,230,176,0.15)]'
-                  }`}
+                  className="absolute inset-0 rounded-lg bg-accent-primary/10 border border-[#38E6B0]/30 shadow-[0_0_15px_rgba(56,230,176,0.15)]"
                   transition={{ type: 'spring', stiffness: 350, damping: 25 }}
                 >
                   {/* Bottom line glow indicator */}
@@ -137,33 +122,11 @@ const Navbar = () => {
         })}
       </div>
 
-      {/* Right Column: Theme Toggler & Connect Button */}
-      <div className="hidden lg:flex items-center space-x-2 h-full">
-        {/* Theme Toggle matches button sizing */}
-        <button
-          onClick={toggleTheme}
-          className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 border cursor-pointer ${
-            isLight
-              ? 'bg-white border-[rgba(148,163,184,0.3)] shadow-[0_2px_6px_rgba(15,23,42,0.04)] text-amber-500 hover:bg-slate-50'
-              : 'bg-background-card/45 border-divider/30 hover:bg-background-lighter hover:border-accent-primary/20 text-accent-primary'
-          }`}
-          aria-label="Toggle theme"
-        >
-          {isLight ? <FaSun size={12} /> : <FaMoon size={12} />}
-        </button>
-
+      {/* Right Column: Connect Button */}
+      <div className="hidden lg:flex items-center space-x-3">
         <motion.button
           onClick={(e) => handleScrollToSection(e, 'contact')}
-          className={`flex items-center space-x-1.5 text-[11px] font-medium py-1 px-3.5 rounded-lg cursor-pointer h-8 transition-all duration-300 ${
-            isLight
-              ? 'shadow-[0_4px_12px_rgba(52,211,153,0.125)]'
-              : ''
-          }`}
-          style={
-            isLight
-              ? { background: 'linear-gradient(135deg, #34D399 0%, #6EE7B7 100%)', color: '#FFFFFF' }
-              : undefined
-          }
+          className="btn-primary flex items-center space-x-1.5 text-[11px] font-medium py-1 px-3.5 rounded-lg cursor-pointer h-8 transition-all duration-300"
           whileHover={{ scale: 1.02, y: -1.5 }}
           whileTap={{ scale: 0.98 }}
           aria-label="Let's Connect"
@@ -176,23 +139,7 @@ const Navbar = () => {
       {/* Mobile Burger Menu controls */}
       <div className="lg:hidden flex items-center space-x-2">
         <button
-          onClick={toggleTheme}
-          className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 border cursor-pointer ${
-            isLight
-              ? 'bg-white border-[rgba(148,163,184,0.3)] shadow-sm text-amber-500'
-              : 'bg-background-card/45 border-divider/30 text-accent-primary'
-          }`}
-          aria-label="Toggle theme"
-        >
-          {isLight ? <FaSun size={12} /> : <FaMoon size={12} />}
-        </button>
-
-        <button
-          className={`flex items-center justify-center p-2 h-8 w-8 rounded-lg border transition-colors duration-300 cursor-pointer ${
-            isLight
-              ? 'border-[rgba(148,163,184,0.3)] bg-white text-slate-600 hover:bg-slate-50'
-              : 'border-divider/30 bg-background-card/40 text-accent-primary hover:bg-accent-primary/10'
-          }`}
+          className="flex items-center justify-center p-2 h-8 w-8 rounded-lg border border-divider/30 bg-background-card/40 text-accent-primary hover:bg-accent-primary/10 transition-colors duration-300 cursor-pointer"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
         >
@@ -238,17 +185,11 @@ const Navbar = () => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className={`fixed right-0 top-0 bottom-0 w-[260px] z-50 backdrop-blur-xl p-6 flex flex-col justify-between lg:hidden border-l ${
-                isLight
-                  ? 'bg-white/95 border-[rgba(148,163,184,0.3)]'
-                  : 'bg-background-card/95 border-divider'
-              }`}
+              className="fixed right-0 top-0 bottom-0 w-[260px] z-50 backdrop-blur-xl p-6 flex flex-col justify-between lg:hidden border-l bg-background-card/95 border-divider"
             >
               <div className="space-y-6">
                 <div className="flex justify-between items-center">
-                  <span className={`font-orbitron font-bold text-xs tracking-widest uppercase ${
-                    isLight ? 'text-slate-800' : 'text-text-primary'
-                  }`}>
+                  <span className="font-orbitron font-bold text-xs tracking-widest uppercase text-text-primary">
                     NAVIGATION
                   </span>
                   <button
@@ -279,9 +220,7 @@ const Navbar = () => {
                         className={`px-3.5 py-2.5 rounded-lg font-space text-[11px] font-semibold uppercase tracking-wider transition-all duration-300 flex items-center justify-between ${
                           isActive
                             ? 'bg-accent-primary/10 text-accent-primary border border-accent-primary/15'
-                            : isLight
-                              ? 'text-slate-600 hover:text-slate-800 border border-transparent'
-                              : 'text-text-secondary hover:text-text-primary border border-transparent'
+                            : 'text-text-secondary hover:text-text-primary border border-transparent'
                         }`}
                       >
                         <span>{item.name}</span>
@@ -298,11 +237,6 @@ const Navbar = () => {
                   setMobileMenuOpen(false);
                 }}
                 className="btn-primary w-full flex items-center justify-center space-x-2 py-2.5 px-4 rounded-lg text-[11px] font-semibold cursor-pointer"
-                style={
-                  isLight
-                    ? { background: 'linear-gradient(135deg, #34D399 0%, #6EE7B7 100%)', color: '#FFFFFF' }
-                    : undefined
-                }
                 whileTap={{ scale: 0.95 }}
               >
                 <FaPaperPlane size={10} />

@@ -36,12 +36,11 @@ const GitHubLogo = () => (
   </svg>
 );
 
-const LoadingScreen = () => {
+const LoadingScreen = ({ onFinish }) => {
   const [loading, setLoading] = useState(true);
   const [currentLogoIndex, setCurrentLogoIndex] = useState(0);
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [showReadyMessage, setShowReadyMessage] = useState(false);
 
   const techLogos = useRef([
     { component: JavaLogo, glowColor: '#E76F00' },
@@ -55,43 +54,34 @@ const LoadingScreen = () => {
     'Java Full Stack Developer',
     'Frontend Developer',
     'Backend Developer',
-    'React Developer',
+    'Software Engineer',
   ]);
 
   useEffect(() => {
+    // Lock scroll during loading
+    document.body.style.overflow = 'hidden';
+
     const logoInterval = setInterval(() => {
-      setCurrentLogoIndex((prev) => {
-        if (prev >= techLogos.current.length - 1) {
-          return 0;
-        }
-        return prev + 1;
-      });
-    }, 1500);
+      setCurrentLogoIndex((prev) => (prev >= techLogos.current.length - 1 ? 0 : prev + 1));
+    }, 600);
 
     const titleInterval = setInterval(() => {
-      setCurrentTitleIndex((prev) => {
-        if (prev >= titles.current.length - 1) {
-          return 0;
-        }
-        return prev + 1;
-      });
-    }, 1500);
+      setCurrentTitleIndex((prev) => (prev >= titles.current.length - 1 ? 0 : prev + 1));
+    }, 700);
 
+    // Target duration: ~3.0s (30ms * 100 = 3000ms)
     const progressInterval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(progressInterval);
           clearInterval(logoInterval);
           clearInterval(titleInterval);
-          setShowReadyMessage(true);
-          setTimeout(() => {
-            setLoading(false);
-          }, 500); // 0.3 - 0.6s exit delay
+          setLoading(false); // Trigger silent fade-out immediately without status text
           return 100;
         }
         return prev + 1;
       });
-    }, 25);
+    }, 30);
 
     return () => {
       clearInterval(logoInterval);
@@ -100,19 +90,26 @@ const LoadingScreen = () => {
     };
   }, []);
 
+  const handleExitComplete = () => {
+    if (onFinish) {
+      onFinish();
+    }
+  };
+
   const CurrentLogo = techLogos.current[currentLogoIndex]?.component;
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={handleExitComplete}>
       {loading && (
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: 'easeInOut' }} // 0.3 - 0.6s animation
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background-dark overflow-hidden"
+          transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#050816] overflow-hidden select-none"
+          style={{ backgroundColor: '#050816', opacity: 1 }}
         >
           {/* Subtle grid background */}
-          <div className="absolute inset-0 opacity-[0.05]">
+          <div className="absolute inset-0 opacity-[0.05] pointer-events-none">
             <div className="absolute inset-0" style={{
               backgroundImage: `
                 linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
@@ -127,7 +124,7 @@ const LoadingScreen = () => {
             {[...Array(12)].map((_, i) => (
               <motion.div
                 key={i}
-                className="absolute w-1 h-1 bg-accent-primary/25 rounded-full"
+                className="absolute w-1 h-1 bg-[#38E6B0]/30 rounded-full"
                 initial={{
                   x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 800),
                   y: (typeof window !== 'undefined' ? window.innerHeight : 600) + 20,
@@ -150,80 +147,64 @@ const LoadingScreen = () => {
 
           {/* Center visual stack */}
           <div className="relative z-10 flex flex-col items-center">
-            {!showReadyMessage ? (
-              <>
-                {/* Tech logo orbit */}
-                <div className="relative flex items-center justify-center mb-8">
-                  {/* Outer spinning dashed circular track */}
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ repeat: Infinity, duration: 8, ease: 'linear' }}
-                    className="absolute w-32 h-32 border border-dashed border-accent-primary/30 rounded-full"
-                  />
-
-                  {/* Inner spinning tech logo */}
-                  <AnimatePresence mode="wait">
-                    {CurrentLogo && (
-                      <motion.div
-                        key={currentLogoIndex}
-                        initial={{ scale: 0.6, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        exit={{ scale: 0.6, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: 'easeInOut' }} // 0.3 - 0.6s animation
-                        className="w-16 h-16 flex items-center justify-center"
-                        style={{
-                          filter: `drop-shadow(0 0 10px rgba(52, 211, 153, 0.08))`,
-                        }}
-                      >
-                        <CurrentLogo />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                {/* Dynamic loading text */}
-                <div className="h-8 mb-6 flex items-center justify-center">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={currentTitleIndex}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.35 }}
-                      className="text-base font-space text-white/90 font-medium text-center tracking-wide"
-                    >
-                      {titles.current[currentTitleIndex]}
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                {/* Subtle progress bar */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-56 h-1 bg-background-card border border-white/5 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-accent-primary to-accent-secondary rounded-full"
-                      style={{ 
-                        width: `${progress}%`,
-                      }}
-                    />
-                  </div>
-                  {/* Numbers JetBrains Mono */}
-                  <div className="font-mono text-text-muted text-[10px] uppercase tracking-wider">
-                    {progress}% LOADED
-                  </div>
-                </div>
-              </>
-            ) : (
-              /* Website Ready message */
+            {/* Tech logo orbit */}
+            <div className="relative flex items-center justify-center mb-8">
+              {/* Outer spinning dashed circular track */}
               <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.4 }}
-                className="text-center font-orbitron text-xl font-bold text-accent-primary tracking-widest uppercase"
-              >
-                INITIALIZED
-              </motion.div>
-            )}
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 8, ease: 'linear' }}
+                className="absolute w-32 h-32 border border-dashed border-[#38E6B0]/40 rounded-full"
+              />
+
+              {/* Inner spinning tech logo */}
+              <AnimatePresence mode="wait">
+                {CurrentLogo && (
+                  <motion.div
+                    key={currentLogoIndex}
+                    initial={{ scale: 0.6, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.6, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: 'easeInOut' }}
+                    className="w-16 h-16 flex items-center justify-center"
+                    style={{
+                      filter: `drop-shadow(0 0 12px rgba(56, 230, 176, 0.25))`,
+                    }}
+                  >
+                    <CurrentLogo />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Dynamic loading text (Refined 20-25% size: 60px desktop, 48px tablet, 36px mobile) */}
+            <div className="h-16 sm:h-20 lg:h-24 mb-6 flex items-center justify-center px-4">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentTitleIndex}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="text-3xl sm:text-5xl lg:text-[60px] font-space text-white/95 font-bold text-center tracking-[0.06em] whitespace-nowrap leading-none select-none drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+                >
+                  {titles.current[currentTitleIndex]}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Subtle progress bar */}
+            <div className="flex flex-col items-center space-y-2">
+              <div className="w-56 h-1 bg-white/10 border border-white/5 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-[#34D399] to-[#10B981] rounded-full transition-all duration-75"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+              {/* Numbers JetBrains Mono */}
+              <div className="font-mono text-[#38E6B0] text-[11px] uppercase tracking-wider font-semibold">
+                {progress}% LOADED
+              </div>
+            </div>
           </div>
         </motion.div>
       )}

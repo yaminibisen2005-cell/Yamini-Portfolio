@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { useScroll, motion } from 'framer-motion';
-import { ThemeProvider } from './context/ThemeProvider';
 import CustomCursor from './components/CustomCursor';
 import LoadingScreen from './components/LoadingScreen';
+import WelcomeModal from './components/WelcomeModal';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TechMarquee from './components/TechMarquee';
@@ -20,15 +21,25 @@ import './index.css';
 function App() {
   useSmoothScroll();
 
-  return (
-    <ThemeProvider>
-      <AppContent />
-    </ThemeProvider>
-  );
+  return <AppContent />;
 }
 
 function AppContent() {
   const { scrollYProgress } = useScroll();
+  const [isLoading, setIsLoading] = useState(true);
+  const [showWelcomeModal, setShowWelcomeModal] = useState(false);
+  const [isHeroReady, setIsHeroReady] = useState(false);
+
+  const handleLoadingFinish = () => {
+    setIsLoading(false);
+    setShowWelcomeModal(true);
+  };
+
+  const handleWelcomeClose = () => {
+    setShowWelcomeModal(false);
+    setIsHeroReady(true);
+    document.body.style.overflow = '';
+  };
 
   return (
     <>
@@ -38,9 +49,15 @@ function AppContent() {
         style={{ scaleX: scrollYProgress }}
       />
       <CustomCursor />
-      <LoadingScreen />
+      
+      {/* 100% Solid Full Screen Loading Screen */}
+      {isLoading && <LoadingScreen onFinish={handleLoadingFinish} />}
+      
+      {/* Always-On Every Page Load Welcome Modal */}
+      <WelcomeModal isOpen={showWelcomeModal} onClose={handleWelcomeClose} />
+
       <Navbar />
-      <Hero />
+      <Hero isReady={isHeroReady} />
       <TechMarquee />
       <About />
       <Education />

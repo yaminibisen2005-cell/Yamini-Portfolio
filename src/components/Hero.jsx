@@ -55,7 +55,7 @@ const Magnetic = ({ children }) => {
   );
 };
 
-const Hero = () => {
+const Hero = ({ isReady = true }) => {
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
@@ -263,7 +263,7 @@ const Hero = () => {
           {/* Left Column: Pitch Content */}
           <motion.div
             initial="hidden"
-            animate="visible"
+            animate={isReady ? "visible" : "hidden"}
             variants={leftVariants}
             className="lg:col-span-6 text-center lg:text-left space-y-6 sm:space-y-7"
           >
@@ -362,7 +362,7 @@ const Hero = () => {
           {/* Right Side: Code Window & Social Dock */}
           <motion.div
             initial="hidden"
-            animate="visible"
+            animate={isReady ? "visible" : "hidden"}
             variants={rightVariants}
             className="lg:col-span-6 flex flex-col justify-center items-center relative py-4"
           >
@@ -534,7 +534,7 @@ const Hero = () => {
             {/* Floating Social Media Dock Directly Underneath Code Editor */}
             <motion.div 
               initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
               transition={{ delay: 0.4, duration: 0.5 }}
               className="relative z-20 mt-5 group"
             >

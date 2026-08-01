@@ -18,18 +18,7 @@
   --color-border: rgba(255, 255, 255, 0.08);
 }
 
-/* Light Theme Variables & Class */
-html.light, :root.light, .light {
-  --color-bg: rgba(248, 250, 252, 0.50);
-  --color-card: #FFFFFF;
-  --color-bg-lighter: #F1F5F9;
-  --color-accent-primary: #34D399;
-  --color-accent-secondary: #6EE7B7;
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748B;
-  --color-border: #E5E7EB;
-}
+
 
 * {
   margin: 0;
@@ -347,58 +336,7 @@ body, header, nav, section, footer, .glass, .glass-card, .btn-primary, .btn-seco
   box-shadow: 0 0 6px rgba(52, 211, 153, 0.15);
 }
 
-/* Precise Light Mode Overrides for Global Elements */
-html.light body,
-html.light .bg-background-dark,
-html.light .fixed.inset-0 {
-  background-color: #F8FAFC !important;
-}
 
-html.light .glass-card,
-html.light .bg-background-card,
-html.light .bg-background-dark\/30 {
-  background-color: #FFFFFF !important;
-  color: #0F172A !important;
-}
-
-html.light .bg-background-lighter\/10,
-html.light .bg-background-lighter\/20 {
-  background-color: #F1F5F9 !important;
-}
-
-html.light h1,
-html.light h2,
-html.light h3,
-html.light h4,
-html.light h5,
-html.light h6,
-html.light .text-text-primary,
-html.light .text-white {
-  color: #0F172A !important;
-}
-
-html.light p,
-html.light span:not(.text-accent-primary):not(.bg-accent-primary\/5),
-html.light .text-text-secondary {
-  color: #334155 !important;
-}
-
-html.light .text-text-muted {
-  color: #64748B !important;
-}
-
-html.light .border-divider,
-html.light .border-white\/5,
-html.light .border-white\/8,
-html.light .border-accent-primary\/10,
-html.light .border-accent-primary\/20,
-html.light .border-accent-primary\/30 {
-  border-color: #E5E7EB !important;
-}
-
-html.light .custom-cursor {
-  border-color: var(--color-accent-primary);
-}
 
 /* Responsive */
 @media (max-width: 768px) {
