@@ -9,10 +9,10 @@ import TechMarquee from './components/TechMarquee';
 import About from './components/About';
 import Education from './components/Education';
 import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Certificates from './components/Certificates';
 import Experience from './components/Experience';
+import Projects from './components/Projects';
 import Achievements from './components/Achievements';
+import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import useSmoothScroll from './hooks/useSmoothScroll';
@@ -57,16 +57,38 @@ function AppContent() {
       <WelcomeModal isOpen={showWelcomeModal} onClose={handleWelcomeClose} />
 
       <Navbar />
+      
+      {/* 1. Hero Section */}
       <Hero isReady={isHeroReady} />
+      
+      {/* Tech Marquee Accent */}
       <TechMarquee />
+
+      {/* 2. About Me */}
       <About />
+
+      {/* Academic Foundation */}
       <Education />
+
+      {/* 3. Skills */}
       <Skills />
-      <Projects />
-      <Certificates />
+
+      {/* 4. Professional Experience */}
       <Experience />
+
+      {/* 5. Featured Projects */}
+      <Projects />
+
+      {/* 6. Achievements */}
       <Achievements />
+
+      {/* 7. Professional Certifications */}
+      <Certificates />
+
+      {/* 8. Contact */}
       <Contact />
+
+      {/* 9. Footer */}
       <Footer />
     </>
   );

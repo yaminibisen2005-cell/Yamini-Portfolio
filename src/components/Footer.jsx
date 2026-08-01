@@ -44,11 +44,11 @@ const Footer = () => {
   const quickLinks = [
     { name: 'Home', id: 'home' },
     { name: 'About', id: 'about' },
-    { name: 'Education', id: 'education' },
     { name: 'Skills', id: 'skills' },
+    { name: 'Experience', id: 'experience' },
     { name: 'Projects', id: 'projects' },
-    { name: 'Certifications', id: 'certificates' },
     { name: 'Achievements', id: 'achievements' },
+    { name: 'Certifications', id: 'certificates' },
     { name: 'Contact', id: 'contact' },
   ];
 

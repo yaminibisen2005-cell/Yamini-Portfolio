@@ -28,22 +28,22 @@ const Experience = () => {
 
   const projectsDelivered = [
     {
+      title: 'AI Sign Language Translator',
+      role: 'Frontend Developer',
+      status: 'Completed',
+      description: 'Developed an AI-powered Sign Language Translator with a modern React frontend, responsive UI, real-time gesture recognition integration, and accessibility-focused user experience during my internship at Athenura Technologies.',
+      technologies: ['React', 'FastAPI', 'Python', 'AI/ML'],
+      demoUrl: 'https://ai-sign-language-translator-pro-2hxa.onrender.com/',
+      githubUrl: 'https://github.com/yaminibisen2005-cell/sign-language-translator-frontend',
+    },
+    {
       title: 'Fashion Oasis',
       role: 'Frontend Team Leader',
       status: 'Completed',
-      description: 'Led the frontend team in developing a premium jewellery e-commerce website using React, Tailwind CSS, and Framer Motion.',
+      description: 'Worked as Frontend Team Leader to build a premium jewellery e-commerce platform using React, Tailwind CSS, Framer Motion, responsive design, reusable components, and modern UI/UX.',
       technologies: ['React', 'Tailwind CSS', 'Framer Motion', 'GitHub'],
-      demoUrl: 'https://fashion-oasis-orcin.vercel.app/',
-      githubUrl: 'https://github.com/yaminibisen/fashion-oasis',
-    },
-    {
-      title: 'BillNova Retail Billing Software',
-      role: 'Frontend Team Leader',
-      status: 'Completed',
-      description: 'Led frontend development of a modern retail billing dashboard with responsive UI, analytics, product management, and user-friendly interface.',
-      technologies: ['React', 'Tailwind CSS', 'Chart Library', 'REST API'],
-      demoUrl: 'https://github.com/yaminibisen/RetailBillingSoftware',
-      githubUrl: 'https://github.com/yaminibisen/RetailBillingSoftware',
+      demoUrl: 'https://fashion-oasis-zeta.vercel.app/',
+      githubUrl: 'https://github.com/yaminibisen2005-cell/Fashion-oasis',
     },
   ];
 

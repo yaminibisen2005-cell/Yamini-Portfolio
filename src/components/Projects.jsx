@@ -11,7 +11,24 @@ import portfolioImage from '../project/PersonalPorfolio.jpg.png';
 const Projects = () => {
   const projects = [
     {
-      title: 'Retail Billing Software',
+      title: 'Personal Portfolio',
+      description: 'A modern cyberpunk-inspired developer portfolio built with React, Vite, Tailwind CSS, and Framer Motion.',
+      tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
+      features: [
+        'Cyberpunk Theme',
+        'Responsive Design',
+        'Smooth Animations',
+        'Glassmorphism UI',
+        'Interactive Components',
+        'Performance Optimized'
+      ],
+      github: 'https://github.com/yaminibisen2005-cell/Yamini-Portfolio',
+      demo: 'https://yamini-portfolio-y9cd.vercel.app/',
+      image: portfolioImage,
+      badgeText: 'PERSONAL PROJECT'
+    },
+    {
+      title: 'BillNova Retail Billing Software',
       description: 'A full-stack retail billing and inventory management system with billing, inventory tracking, customer management, analytics dashboard, and reporting.',
       tech: ['React', 'Spring Boot', 'MySQL'],
       features: [
@@ -22,46 +39,10 @@ const Projects = () => {
         'Sales Reports',
         'Invoice Generation'
       ],
-      github: 'https://github.com/yaminibisen/retail-billing-software',
-      demo: 'https://reta-kappa.vercel.app/',
+      github: 'https://github.com/yaminibisen2005-cell/Reta',
+      demo: 'https://reta-kappa.vercel.app',
       image: retailBillingImage,
-      badgeText: 'FEATURED'
-    },
-    {
-      title: 'Fashion Oasis',
-      role: 'Frontend Developer',
-      description: 'Contributed to the frontend development of a premium e-commerce website during my internship at Athenura. Built responsive UI components, modern layouts, and interactive user experiences using React, Vite, and Tailwind CSS.',
-      tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
-      features: [
-        'Luxury Jewellery UI',
-        'Responsive Design',
-        'Product Categories',
-        'Interactive Components',
-        'Premium Animations',
-        'Mobile Friendly'
-      ],
-      github: 'https://github.com/yaminibisen/fashion-oasis',
-      demo: 'https://fashion-oasis-zeta.vercel.app/',
-      image: fashionOasisImage,
-      badgeText: 'ATHENURA INTERNSHIP'
-    },
-    {
-      title: 'AI Sign Language Translator',
-      role: 'Frontend Developer',
-      description: 'Worked on the frontend of an AI-powered Sign Language Translator during my internship at Athenura. Built responsive interfaces and integrated them with FastAPI backend for real-time gesture recognition.',
-      tech: ['React', 'FastAPI', 'Python', 'AI/ML'],
-      features: [
-        'Real-time Detection',
-        'AI Prediction',
-        'Hand Gesture Recognition',
-        'Live Camera Support',
-        'Accessible Interface',
-        'Responsive UI'
-      ],
-      github: 'https://github.com/yaminibisen/sign-language-translator',
-      demo: 'https://ai-sign-language-translator-pro-2hxa.onrender.com/',
-      image: signLanguageImage,
-      badgeText: 'ATHENURA INTERNSHIP'
+      badgeText: 'PERSONAL PROJECT'
     },
     {
       title: 'Student Management System',
@@ -75,8 +56,8 @@ const Projects = () => {
         'Role-based Security',
         'Database Logging'
       ],
-      github: 'https://github.com/yaminibisen/student-management-system',
-      demo: 'https://student-management-lac.vercel.app/',
+      github: 'https://github.com/yaminibisen2005-cell/StudentManagementSystem',
+      demo: 'Coming Soon',
       image: studentManagementImage,
       badgeText: 'PERSONAL PROJECT'
     },
@@ -92,27 +73,46 @@ const Projects = () => {
         'AI Assistance',
         'Farmer Dashboard'
       ],
-      github: 'https://github.com/yaminibisen/krishimitra',
-      demo: 'https://krishi-mitra-tan.vercel.app/',
+      github: 'https://github.com/yaminibisen2005-cell/KrishiMitra_new',
+      demo: 'https://krishi-mitra-tan.vercel.app',
       image: krishiMitraImage,
-      badgeText: 'FEATURED'
+      badgeText: 'PERSONAL PROJECT'
     },
     {
-      title: 'Personal Portfolio',
-      description: 'A modern cyberpunk-inspired developer portfolio built with React, Vite, Tailwind CSS, and Framer Motion.',
+      title: 'AI Sign Language Translator',
+      role: 'Frontend Developer',
+      description: 'Developed an AI-powered Sign Language Translator with a modern React frontend, responsive UI, real-time gesture recognition integration, and accessibility-focused user experience during my internship at Athenura Technologies.',
+      tech: ['React', 'FastAPI', 'Python', 'AI/ML'],
+      features: [
+        'Real-time Detection',
+        'AI Prediction',
+        'Hand Gesture Recognition',
+        'Live Camera Support',
+        'Accessible Interface',
+        'Responsive UI'
+      ],
+      github: 'https://github.com/yaminibisen2005-cell/sign-language-translator-frontend',
+      demo: 'https://ai-sign-language-translator-pro-2hxa.onrender.com/',
+      image: signLanguageImage,
+      badgeText: 'ATHENURA INTERNSHIP PROJECT'
+    },
+    {
+      title: 'Fashion Oasis',
+      role: 'Frontend Team Leader',
+      description: 'Worked as Frontend Team Leader to build a premium jewellery e-commerce platform using React, Tailwind CSS, Framer Motion, responsive design, reusable components, and modern UI/UX.',
       tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
       features: [
-        'Cyberpunk Theme',
+        'Luxury Jewellery UI',
         'Responsive Design',
-        'Smooth Animations',
-        'Glassmorphism UI',
+        'Product Categories',
         'Interactive Components',
-        'Performance Optimized'
+        'Premium Animations',
+        'Mobile Friendly'
       ],
-      github: 'https://github.com/yaminibisen/portfolio',
-      demo: 'https://yamini-portfolio-y9cd.vercel.app/',
-      image: portfolioImage,
-      badgeText: 'PERSONAL PROJECT'
+      github: 'https://github.com/yaminibisen2005-cell/Fashion-oasis',
+      demo: 'https://fashion-oasis-zeta.vercel.app/',
+      image: fashionOasisImage,
+      badgeText: 'ATHENURA INTERNSHIP PROJECT'
     },
   ];
 
@@ -399,18 +399,29 @@ const Projects = () => {
                             whileTap={{ scale: 0.98 }}
                           >
                             <FaGithub size={11} />
-                            <span>Codebase</span>
+                            <span>GitHub</span>
                           </motion.a>
-                          <motion.a
-                            href={project.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex-1 h-9.5 rounded-xl bg-gradient-to-r from-[#22C55E] to-[#38E6B0] text-black hover:shadow-[0_0_20px_rgba(56,230,176,0.4)] flex items-center justify-center space-x-2 text-[10px] font-bold cursor-pointer transition-all duration-300 hover:-translate-y-0.5"
-                            whileTap={{ scale: 0.98 }}
-                          >
-                            <FaExternalLinkAlt size={9} />
-                            <span>Live Site</span>
-                          </motion.a>
+
+                          {project.demo && project.demo !== 'Coming Soon' ? (
+                            <motion.a
+                              href={project.demo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex-1 h-9.5 rounded-xl bg-gradient-to-r from-[#22C55E] to-[#38E6B0] text-black hover:shadow-[0_0_20px_rgba(56,230,176,0.4)] flex items-center justify-center space-x-2 text-[10px] font-bold cursor-pointer transition-all duration-300 hover:-translate-y-0.5"
+                              whileTap={{ scale: 0.98 }}
+                            >
+                              <FaExternalLinkAlt size={9} />
+                              <span>Live Demo</span>
+                            </motion.a>
+                          ) : (
+                            <div
+                              className="flex-1 h-9.5 rounded-xl bg-white/[0.04] border border-white/10 text-text-muted flex items-center justify-center space-x-2 text-[10px] font-semibold cursor-not-allowed opacity-60"
+                              title="Live Demo Coming Soon"
+                            >
+                              <FaExternalLinkAlt size={9} />
+                              <span>Coming Soon</span>
+                            </div>
+                          )}
                         </div>
                       </div>
 
