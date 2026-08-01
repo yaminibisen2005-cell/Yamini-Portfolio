@@ -21,14 +21,14 @@ const About = () => {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const handleCardMouseMove = (e) => {
-    if (shouldReduceMotion) return;
+    if (shouldReduceMotion || (typeof window !== 'undefined' && window.innerWidth < 1024) || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
     const mouseXVal = e.clientX - rect.left - width / 2;
     const mouseYVal = e.clientY - rect.top - height / 2;
-    const rX = -(mouseYVal / (height / 2)) * 5;
-    const rY = (mouseXVal / (width / 2)) * 5;
+    const rX = -(mouseYVal / (height / 2)) * 8;
+    const rY = (mouseXVal / (width / 2)) * 8;
     setTilt({ x: rY, y: rX });
   };
 

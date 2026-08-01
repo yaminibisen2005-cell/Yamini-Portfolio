@@ -1,25 +1,26 @@
-import { useState, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useMotionValueEvent, useTransform } from 'framer-motion';
+import { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { FaGithub, FaExternalLinkAlt, FaCheck } from 'react-icons/fa';
-import retailBillingImage from '../project/RetailBillingSoftware.jpg.png';
+import portfolioImage from '../project/PersonalPorfolio.jpg.png';
 import fashionOasisImage from '../project/fashion-oasis.png';
 import signLanguageImage from '../project/AI-Sign-Language-Translator.png';
-import studentManagementImage from '../project/StudenMangement.png';
 import krishiMitraImage from '../project/krishimitra.jpg.png';
-import portfolioImage from '../project/PersonalPorfolio.jpg.png';
+import studentManagementImage from '../project/StudenMangement.png';
+import retailBillingImage from '../project/RetailBillingSoftware.jpg.png';
 
 const Projects = () => {
   const projects = [
     {
       title: 'Personal Portfolio',
-      description: 'A modern cyberpunk-inspired developer portfolio built with React, Vite, Tailwind CSS, and Framer Motion.',
+      role: 'Full Stack Developer',
+      description: 'Modern, high-performance developer portfolio built with React, Vite, Tailwind CSS, Framer Motion, and custom glassmorphic UI. Designed for recruiter engagement and technical showcase.',
       tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
       features: [
-        'Cyberpunk Theme',
-        'Responsive Design',
-        'Smooth Animations',
-        'Glassmorphism UI',
-        'Interactive Components',
+        'Interactive Glassmorphism',
+        'Custom Favicon Monogram',
+        '3.0s Solid Full-Screen Loader',
+        'Always-On Welcome Popup',
+        'Recruiter-Friendly Flow',
         'Performance Optimized'
       ],
       github: 'https://github.com/yaminibisen2005-cell/Yamini-Portfolio',
@@ -29,15 +30,16 @@ const Projects = () => {
     },
     {
       title: 'BillNova Retail Billing Software',
-      description: 'A full-stack retail billing and inventory management system with billing, inventory tracking, customer management, analytics dashboard, and reporting.',
-      tech: ['React', 'Spring Boot', 'MySQL'],
+      role: 'Frontend Developer',
+      description: 'Comprehensive retail billing & inventory dashboard featuring real-time invoice generation, analytics, product catalog management, and responsive POS interfaces.',
+      tech: ['React', 'Tailwind CSS', 'Chart.js', 'REST API'],
       features: [
-        'Billing System',
+        'Real-time Invoicing',
+        'Sales Analytics Dashboard',
         'Inventory Management',
-        'Customer Management',
-        'Dashboard Analytics',
-        'Sales Reports',
-        'Invoice Generation'
+        'Customer Records',
+        'Printable Receipts',
+        'Responsive Design'
       ],
       github: 'https://github.com/yaminibisen2005-cell/Reta',
       demo: 'https://reta-kappa.vercel.app',
@@ -46,15 +48,16 @@ const Projects = () => {
     },
     {
       title: 'Student Management System',
-      description: 'A comprehensive academic portal for student registration, course enrollment, fee payments, and grade reports with role-based access.',
-      tech: ['React', 'Spring Boot', 'MySQL', 'REST API'],
+      role: 'Java Full Stack Developer',
+      description: 'Full stack student information management application built with Java, Spring Boot, MySQL backend, and React frontend for tracking academic performance and enrollments.',
+      tech: ['Java', 'Spring Boot', 'MySQL', 'React', 'REST API'],
       features: [
-        'Student Registration',
-        'Course Enrollment',
-        'Fee Payments Portal',
-        'Academic Reports',
-        'Role-based Security',
-        'Database Logging'
+        'Student Enrollment Portal',
+        'Course & Marks Tracking',
+        'Database CRUD Operations',
+        'Role-Based Authorization',
+        'Responsive UI Cards',
+        'Clean Architecture'
       ],
       github: 'https://github.com/yaminibisen2005-cell/StudentManagementSystem',
       demo: 'Coming Soon',
@@ -62,16 +65,17 @@ const Projects = () => {
       badgeText: 'PERSONAL PROJECT'
     },
     {
-      title: 'KrishiMitra – AI Farmer Assistant',
-      description: 'An AI-powered smart farming platform that provides crop recommendations, weather forecasting, disease detection, and market price insights.',
-      tech: ['React', 'Spring Boot', 'MySQL', 'REST API'],
+      title: 'KrishiMitra',
+      role: 'Full Stack Developer',
+      description: 'Award-winning AI-powered agricultural assistant created during Athenura Hackathon. Provides crop advisory, weather forecasts, disease detection, and direct market pricing for farmers.',
+      tech: ['React', 'Node.js', 'Python', 'Tailwind CSS'],
       features: [
-        'Crop Recommendations',
+        'AI Crop Advisor',
+        'Plant Disease Detection',
+        'Live Market Prices',
+        'Multilingual Support',
         'Weather Forecasting',
-        'Disease Detection',
-        'Market Price Updates',
-        'AI Assistance',
-        'Farmer Dashboard'
+        'Farmer Community Chat'
       ],
       github: 'https://github.com/yaminibisen2005-cell/KrishiMitra_new',
       demo: 'https://krishi-mitra-tan.vercel.app',
@@ -117,6 +121,17 @@ const Projects = () => {
   ];
 
   const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"]
@@ -136,7 +151,7 @@ const Projects = () => {
   const bgY = useTransform(scrollYProgress, [0, 1], [40, -40]);
   const prevIndex = Math.max(0, activeIndex - 1);
 
-  // Math mapping for scroll-driven stacked card overlaps
+  // Math mapping for scroll-driven stacked card overlaps (Desktop)
   const getCardTransforms = (index) => {
     const segment = 1 / projects.length;
     const center = index * segment;
@@ -158,7 +173,7 @@ const Projects = () => {
     const getY = (val) => {
       if (val < k1) {
         const pct = (val - k0) / (k1 - k0 || 1);
-        return 450 - pct * 450;
+        return 400 - pct * 400;
       } else if (val <= k2) {
         return 0;
       } else if (val < k3) {
@@ -249,16 +264,16 @@ const Projects = () => {
       id="projects"
       ref={containerRef} 
       style={{ backgroundColor: "rgba(8, 17, 29, 0.55)" }} 
-      className="relative h-[480vh] w-full scroll-mt-24"
+      className="relative h-auto md:h-[480vh] w-full py-12 md:py-0 scroll-mt-24"
     >
       
-      {/* 1. Ambient parallax background of the previous project screenshot (blur 6px, opacity 6%) */}
+      {/* 1. Ambient parallax background of the previous project screenshot */}
       <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden opacity-[0.04] sm:opacity-[0.06]">
         <AnimatePresence mode="wait">
           <motion.img
             key={prevIndex}
             src={projects[prevIndex].image}
-            style={{ y: bgY }}
+            style={isMobile ? {} : { y: bgY }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -268,26 +283,26 @@ const Projects = () => {
         </AnimatePresence>
       </div>
 
-      {/* 2. Pinning Sticky Container */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden">
-        <div className="relative z-10 w-full flex flex-col items-center mx-auto px-6 md:px-12 h-full justify-center">
+      {/* 2. Pinning Sticky Container (Desktop) / Normal Flex Container (Mobile) */}
+      <div className="relative md:sticky md:top-0 h-auto md:h-screen w-full flex flex-col justify-center items-center overflow-visible md:overflow-hidden z-10 px-4 md:px-12">
+        <div className="relative z-10 w-full flex flex-col items-center mx-auto max-w-7xl h-auto md:h-full justify-center">
           
           {/* Header Area */}
-          <div className="text-center z-20">
-            <span className="px-3.5 py-1 bg-accent-primary/10 text-accent-primary border border-accent-primary/20 rounded-full text-[9px] font-space font-semibold uppercase tracking-widest inline-block mb-3">
+          <div className="text-center z-20 mb-8 md:mb-0">
+            <span className="px-3.5 py-1 bg-accent-primary/10 text-accent-primary border border-accent-primary/20 rounded-full text-[9px] font-space font-semibold uppercase tracking-widest inline-block mb-2">
               PORTFOLIO
             </span>
-            <p className="text-text-secondary font-space text-[10px] sm:text-xs leading-relaxed max-w-xl mx-auto font-normal uppercase tracking-widest mb-3">
+            <p className="text-text-secondary font-space text-[10px] sm:text-xs leading-relaxed max-w-xl mx-auto font-normal uppercase tracking-widest mb-2">
               Curated end-to-end full stack architecture.
             </p>
-            <h2 className="font-orbitron font-extrabold text-3xl sm:text-4xl text-text-primary tracking-tight leading-none mb-3">
+            <h2 className="font-orbitron font-extrabold text-3xl sm:text-4xl text-text-primary tracking-tight leading-none mb-2">
               Featured Projects
             </h2>
-            <div className="w-12 h-0.5 bg-[#38E6B0] mx-auto rounded-full mt-4" />
+            <div className="w-12 h-0.5 bg-[#38E6B0] mx-auto rounded-full mt-3" />
           </div>
 
-          {/* Centered Stack Container (perfectly centered below header) */}
-          <div className="relative w-full max-w-[900px] h-[500px] mx-auto mt-[90px]">
+          {/* Cards Container: Stacked list on Mobile / Overlapping 3D stack on Desktop */}
+          <div className="flex flex-col gap-8 md:block md:relative w-full max-w-[900px] h-auto md:h-[500px] mx-auto md:mt-8">
             {projects.map((project, index) => {
               const { y, scale, opacity } = cardTransforms[index];
               const isActive = index === activeIndex;
@@ -295,26 +310,26 @@ const Projects = () => {
               return (
                 <motion.div
                   key={index}
-                  style={{
+                  style={isMobile ? { opacity: 1 } : {
                     y,
                     scale,
                     opacity,
                     zIndex: index,
                     pointerEvents: isActive ? "auto" : "none"
                   }}
-                  className="group/card absolute inset-0 w-full h-full bg-[#0C1423]/85 backdrop-blur-[18px] border-[1.5px] border-[#34D399]/45 hover:border-[#38E6B0]/70 rounded-[28px] overflow-hidden shadow-[0_25px_80px_rgba(0,0,0,0.45),0_0_25px_rgba(16,185,129,0.15),inset_0_0_0_1px_rgba(255,255,255,0.06)] hover:shadow-[0_30px_90px_rgba(0,0,0,0.55),0_0_35px_rgba(16,185,129,0.25),inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-all duration-300 flex flex-col"
+                  className="group/card relative md:absolute md:inset-0 w-full h-auto md:h-full bg-[#0C1423]/85 backdrop-blur-[18px] border-[1.5px] border-[#34D399]/45 hover:border-[#38E6B0]/70 rounded-[20px] md:rounded-[28px] overflow-hidden shadow-[0_25px_80px_rgba(0,0,0,0.45),0_0_25px_rgba(16,185,129,0.15),inset_0_0_0_1px_rgba(255,255,255,0.06)] hover:shadow-[0_30px_90px_rgba(0,0,0,0.55),0_0_35px_rgba(16,185,129,0.25),inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-all duration-300 flex flex-col"
                 >
-                  {/* Top: 55% Project Image Panel */}
-                  <div className="w-full h-[55%] relative overflow-hidden group rounded-t-[28px]">
+                  {/* Top: Image Panel (180-220px on Mobile, 55% on Desktop) */}
+                  <div className="w-full h-[180px] sm:h-[220px] md:h-[55%] relative overflow-hidden group rounded-t-[20px] md:rounded-t-[28px] shrink-0">
                     <motion.img 
                       src={project.image} 
                       alt={project.title}
-                      whileHover={isActive ? { scale: 1.03 } : {}}
+                      whileHover={!isMobile && isActive ? { scale: 1.03 } : {}}
                       transition={{ duration: 0.4 }}
                       className="w-full h-full object-cover transition-transform duration-750 ease-out"
                     />
                     
-                    {/* Subtle bottom gradient overlay for readability */}
+                    {/* Subtle bottom gradient overlay */}
                     <div 
                       className="absolute inset-x-0 bottom-0 h-1/4 pointer-events-none" 
                       style={{
@@ -323,27 +338,27 @@ const Projects = () => {
                     />
                     
                     {/* Top-Left Badge */}
-                    <div className="absolute top-5 left-5 px-2.5 py-0.5 bg-accent-primary/10 border border-accent-primary/30 backdrop-blur-md rounded-full">
+                    <div className="absolute top-4 left-4 sm:top-5 sm:left-5 px-2.5 py-0.5 bg-accent-primary/10 border border-accent-primary/30 backdrop-blur-md rounded-full">
                       <span className="text-[8px] font-space text-accent-primary uppercase tracking-wider font-semibold">
                         {project.badgeText}
                       </span>
                     </div>
 
                     {/* Top-Right Pill */}
-                    <div className="absolute top-5 right-5 px-3 py-1 bg-background-card/90 border border-white/5 backdrop-blur-md rounded-full">
-                      <span className="flex items-center gap-1.5 text-[9px] font-space text-accent-primary uppercase tracking-wider font-semibold">
+                    <div className="absolute top-4 right-4 sm:top-5 sm:right-5 px-3 py-1 bg-background-card/90 border border-white/5 backdrop-blur-md rounded-full">
+                      <span className="flex items-center gap-1.5 text-[8px] sm:text-[9px] font-space text-accent-primary uppercase tracking-wider font-semibold">
                         <span className="w-1.5 h-1.5 bg-accent-primary rounded-full animate-pulse" />
                         LIVE WEBSITE
                       </span>
                     </div>
                   </div>
 
-                  {/* Bottom: 45% Details Dashboard */}
-                  <div className="w-full h-[45%] p-4 md:px-6 md:py-4 flex flex-col justify-center text-left">
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center h-full">
+                  {/* Bottom: Details Dashboard (Auto Height on Mobile, 45% on Desktop) */}
+                  <div className="w-full h-auto md:h-[45%] p-4 sm:p-5 md:p-6 flex flex-col justify-between text-left">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start md:items-center h-auto md:h-full">
                       
-                      {/* Left Block: Title, Description, Tech */}
-                      <div className="md:col-span-7 space-y-3">
+                      {/* Left Block: Title, Role, Description, Tech */}
+                      <div className="md:col-span-7 space-y-2.5 sm:space-y-3">
                         <div>
                           <h3 className="font-orbitron font-extrabold text-xl sm:text-2xl text-text-primary leading-tight">
                             {project.title}
@@ -355,7 +370,7 @@ const Projects = () => {
                           )}
                         </div>
 
-                        <p className="text-text-secondary font-space text-xs leading-relaxed font-light line-clamp-3 md:line-clamp-2">
+                        <p className="text-text-secondary font-space text-xs leading-relaxed font-light line-clamp-none md:line-clamp-2">
                           {project.description}
                         </p>
 
@@ -373,10 +388,10 @@ const Projects = () => {
                       </div>
 
                       {/* Right Block: Key Features & Action Buttons */}
-                      <div className="md:col-span-5 flex flex-col justify-between h-full space-y-4">
+                      <div className="md:col-span-5 flex flex-col justify-between h-auto md:h-full space-y-4 pt-2 md:pt-0">
                         <div>
                           <h4 className="font-space font-semibold text-text-primary text-[10px] mb-2 uppercase tracking-wide">Key Features:</h4>
-                          <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5">
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5">
                             {project.features.slice(0, 4).map((feature, fIdx) => (
                               <li
                                 key={fIdx}
@@ -390,15 +405,15 @@ const Projects = () => {
                         </div>
 
                         {/* Action buttons */}
-                        <div className="flex gap-3 pt-3 border-t border-white/[0.05]">
+                        <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 pt-3 border-t border-white/[0.05] w-full">
                           <motion.a
                             href={project.github}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 h-9.5 rounded-xl border border-white/10 hover:border-[#38E6B0]/50 text-text-secondary hover:text-[#38E6B0] flex items-center justify-center space-x-2 text-[10px] font-semibold cursor-pointer transition-all duration-300 hover:-translate-y-0.5"
+                            className="w-full sm:flex-1 h-10 md:h-9.5 rounded-xl border border-white/10 hover:border-[#38E6B0]/50 text-text-secondary hover:text-[#38E6B0] flex items-center justify-center space-x-2 text-xs md:text-[10px] font-semibold cursor-pointer transition-all duration-300 hover:-translate-y-0.5"
                             whileTap={{ scale: 0.98 }}
                           >
-                            <FaGithub size={11} />
+                            <FaGithub size={12} />
                             <span>GitHub</span>
                           </motion.a>
 
@@ -407,18 +422,18 @@ const Projects = () => {
                               href={project.demo}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex-1 h-9.5 rounded-xl bg-gradient-to-r from-[#22C55E] to-[#38E6B0] text-black hover:shadow-[0_0_20px_rgba(56,230,176,0.4)] flex items-center justify-center space-x-2 text-[10px] font-bold cursor-pointer transition-all duration-300 hover:-translate-y-0.5"
+                              className="w-full sm:flex-1 h-10 md:h-9.5 rounded-xl bg-gradient-to-r from-[#22C55E] to-[#38E6B0] text-black hover:shadow-[0_0_20px_rgba(56,230,176,0.4)] flex items-center justify-center space-x-2 text-xs md:text-[10px] font-bold cursor-pointer transition-all duration-300 hover:-translate-y-0.5"
                               whileTap={{ scale: 0.98 }}
                             >
-                              <FaExternalLinkAlt size={9} />
+                              <FaExternalLinkAlt size={10} />
                               <span>Live Demo</span>
                             </motion.a>
                           ) : (
                             <div
-                              className="flex-1 h-9.5 rounded-xl bg-white/[0.04] border border-white/10 text-text-muted flex items-center justify-center space-x-2 text-[10px] font-semibold cursor-not-allowed opacity-60"
+                              className="w-full sm:flex-1 h-10 md:h-9.5 rounded-xl bg-white/[0.04] border border-white/10 text-text-muted flex items-center justify-center space-x-2 text-xs md:text-[10px] font-semibold cursor-not-allowed opacity-60"
                               title="Live Demo Coming Soon"
                             >
-                              <FaExternalLinkAlt size={9} />
+                              <FaExternalLinkAlt size={10} />
                               <span>Coming Soon</span>
                             </div>
                           )}
@@ -431,44 +446,26 @@ const Projects = () => {
               );
             })}
 
-            {/* Right Side: Navigator Column (Absolutely placed next to centered card) */}
+            {/* Right Side: Navigator Column (Desktop Only) */}
             <div className="hidden lg:block absolute left-[calc(100%+32px)] top-1/2 -translate-y-1/2 w-[280px] shrink-0">
               <div className="flex flex-col gap-4 text-left font-space border-l border-white/[0.05] pl-6 py-2">
                 {projects.map((proj, idx) => {
                   const isActive = idx === activeIndex;
                   return (
-                    <div 
-                      key={idx} 
-                      onClick={() => {
-                        if (containerRef.current) {
-                          const rect = containerRef.current.getBoundingClientRect();
-                          const sectionHeight = rect.height;
-                          const targetScroll = window.pageYOffset + rect.top + (idx / projects.length) * sectionHeight;
-                          window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-                        }
-                      }}
-                      className="group cursor-pointer flex items-center gap-3 transition-all duration-300 select-none"
+                    <div
+                      key={idx}
+                      className={`transition-all duration-300 cursor-pointer ${
+                        isActive
+                          ? "text-[#38E6B0] pl-2 font-bold translate-x-1"
+                          : "text-text-muted hover:text-text-primary text-xs font-normal"
+                      }`}
                     >
-                      <span className="flex items-center gap-2">
-                        {isActive && (
-                          <motion.span 
-                            layoutId="lineIndicator"
-                            className="w-4 h-0.5 bg-[#38E6B0]"
-                          />
-                        )}
-                        <span className={`text-[10px] font-mono tracking-wider transition-colors duration-300 ${
-                          isActive ? 'text-[#38E6B0] font-bold' : 'text-text-muted/30 group-hover:text-text-muted/65'
-                        }`}>
-                          {`0${idx + 1}`}
+                      <div className="flex items-center space-x-2">
+                        <span className={`text-[10px] font-mono ${isActive ? "text-[#38E6B0]" : "text-text-muted"}`}>
+                          0{idx + 1}.
                         </span>
-                      </span>
-                      <span className={`text-xs tracking-wide transition-all duration-300 whitespace-normal break-words leading-snug flex-1 ${
-                        isActive 
-                          ? 'text-text-primary font-semibold translate-x-1' 
-                          : 'text-text-muted/40 group-hover:text-text-muted/70 group-hover:translate-x-0.5'
-                      }`}>
-                        {idx === 4 ? 'KrishiMitra – AI Farmer Assistant' : proj.title}
-                      </span>
+                        <span className="truncate">{proj.title}</span>
+                      </div>
                     </div>
                   );
                 })}

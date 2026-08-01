@@ -28,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -39,9 +40,13 @@ body {
   background-attachment: fixed;
   color: var(--color-text-primary);
   font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   cursor: none;
   line-height: 1.6;
+}
+
+img, video, iframe, canvas, svg {
+  max-width: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {

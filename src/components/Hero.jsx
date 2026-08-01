@@ -82,7 +82,7 @@ const Hero = ({ isReady = true }) => {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const handleAvatarMouseMove = (e) => {
-    if (shouldReduceMotion) return;
+    if (shouldReduceMotion || (typeof window !== 'undefined' && window.innerWidth < 1024)) return;
     const rect = avatarRef.current.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;

@@ -115,11 +115,11 @@ const Certificates = () => {
           <span className="px-3.5 py-1 bg-accent-primary/10 text-accent-primary border border-accent-primary/20 rounded-full text-[10px] font-space font-semibold uppercase tracking-widest inline-block">
             CREDENTIALS
           </span>
-          <h2 className="font-orbitron font-extrabold text-4xl sm:text-5xl text-text-primary tracking-tight leading-none flex items-center justify-center gap-3">
-            <span>Professional</span>
-            <span className="bg-gradient-to-r from-white via-[#F1F5F9] to-[#38E6B0] bg-clip-text text-transparent">Certifications</span>
+          <h2 className="font-orbitron font-extrabold text-[clamp(1.7rem,5vw,2.8rem)] text-text-primary tracking-tight leading-tight flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center">
+            <span className="whitespace-normal">Professional</span>
+            <span className="bg-gradient-to-r from-white via-[#F1F5F9] to-[#38E6B0] bg-clip-text text-transparent whitespace-normal">Certifications</span>
           </h2>
-          <p className="text-text-secondary font-space text-xs sm:text-sm font-light leading-relaxed pt-1">
+          <p className="text-text-secondary font-space text-[clamp(0.9rem,1.8vw,1.05rem)] font-light leading-relaxed pt-1 max-w-xl mx-auto">
             Verified industry certifications, technical skill verifications, and engineering achievements.
           </p>
           <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-[#38E6B0] to-transparent mx-auto rounded-full mt-2" />
